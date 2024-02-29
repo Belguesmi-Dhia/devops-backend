@@ -1,0 +1,4 @@
+
+Hello,
+
+Use this code to reset your password: {{ $code }}
