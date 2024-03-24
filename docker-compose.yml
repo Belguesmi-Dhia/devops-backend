@@ -1,3 +1,4 @@
+version: '3.1'
 services:
     village:
         container_name: village
@@ -5,9 +6,14 @@ services:
         volumes:
             - ./laravel-app:/var/www/html
         ports:
-            - 9000:80
+            - 9004:80
         depends_on:
             - mysql_db
+
+        command: >
+          bash -c "sleep 5 && composer install &&  php artisan migrate:fresh --seed &&  php artisan serve  "
+
+
 
     mysql_db:
         image: mysql:latest
@@ -15,11 +21,11 @@ services:
             MYSQL_ROOT_PASSWORD: root
             MYSQL_DATABASE: village_db
         ports:
-            - 3306:3306
+            - 3307:3307
 
     phpmyadmin:
         image: phpmyadmin:latest
         ports:
-            - 9001:80
+            - 9002:80
         environment:
             - PMA_ARBITRARY=1
