@@ -45,9 +45,9 @@ build:       # This job runs in the build stage, which runs first.
   services:
     - docker:dind
   before_script:
-    - wget http://your-harbor-registry/ca.crt -O /usr/local/share/ca-certificates/harbor-ca.crt
+    #- wget http://your-harbor-registry/ca.crt -O /usr/local/share/ca-certificates/harbor-ca.crt
   # Mettez à jour les certificats CA sur le système
-    - update-ca-certificates
+    #- update-ca-certificates
     - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
  
   script:
