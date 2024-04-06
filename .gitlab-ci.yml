@@ -6,6 +6,13 @@
 # https://docs.gitlab.com/ee/development/cicd/templates.html
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/PHP.gitlab-ci.yml
+stages:     # List of stages for jobs, and their order of execution
+ # - checkout  
+  #- sonarqube        
+  - build
+  - test
+  - deploy
+
 
 # Select image from https://hub.docker.com/_/php/
 image: php:latest
@@ -26,6 +33,24 @@ before_script:
   # Install and run Composer
   - curl -sS https://getcomposer.org/installer | php
   - php composer.phar install
+variables:
+  IMAGE_NAME: village
+  IMAGE_TAG: latest
+
+build:       # This job runs in the build stage, which runs first.
+  tags:
+  - stage
+  image: docker
+  services:
+    - docker:dind
+  before_script:
+    - docker login -U $REGISTRY-USER $ADDRESS_HARBOR -p $REGISTRY_PASS
+  script:
+    - echo "Compiling the code..."
+    - echo "Compile complete."
+    - docker build -t $IMAGE_NAME:IMAGE_TAG .
+    # - docker-compose up -d
+
 
 # Bring in any services we need https://docs.gitlab.com/ee/ci/services/index.html
 # See http://docs.gitlab.com/ee/ci/services/README.html for examples.
