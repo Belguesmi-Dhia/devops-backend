@@ -21,6 +21,7 @@ image: php:8.2-apache
 cache:
   paths:
     - vendor/
+    
 
 before_script:
   - apt-get update -yqq
