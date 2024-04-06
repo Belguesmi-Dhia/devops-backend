@@ -50,6 +50,7 @@ build:       # This job runs in the build stage, which runs first.
     - echo "Compiling the code..."
     - echo "Compile complete."
     - docker build -t $IMAGE_NAME:IMAGE_TAG .
+    - docker push $IMAGE_NAME:IMAGE_TAG
     # - docker-compose up -d
 
 
