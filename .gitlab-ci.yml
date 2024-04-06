@@ -40,6 +40,7 @@ variables:
 build:       # This job runs in the build stage, which runs first.
   tags:
   - stage
+  stage: build
   image: docker
   services:
     - docker:dind
@@ -66,10 +67,15 @@ variables:
 # Run our tests
 # If Xdebug was installed you can generate a coverage report and see code coverage metrics.
 test:
+  tags:
+  - stage
+  stage: test
   script:
     - vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
 
 deploy:
+  tags:
+  - stage
   stage: deploy
   script: echo "Define your deployment script!"
   environment: production
