@@ -45,7 +45,7 @@ build:       # This job runs in the build stage, which runs first.
   services:
     - docker:dind
   before_script:
-    - docker login -U $REGISTRY-USER $ADDRESS_HARBOR -p $REGISTRY_PASS
+    - docker login -U $REGISTRY-USER -p $REGISTRY_PASS $ADDRESS_HARBOR 
   script:
     - echo "Compiling the code..."
     - echo "Compile complete."
