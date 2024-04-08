@@ -85,9 +85,6 @@ services:
   - mysql:8.3.0
 
 
-
- 
-
 # Job de test
 test:
   stage: test
