@@ -21,7 +21,7 @@ sonarqube-job:
   image: sonarsource/sonar-scanner-cli:latest
   #image: sonarqube:8.9.7-community
   script:
-    sonar-scanner \
+  -sonar-scanner \
   -Dsonar.projectKey=village \
   -Dsonar.sources=. \
   -Dsonar.host.url=http://148.113.13.10:9000 \
