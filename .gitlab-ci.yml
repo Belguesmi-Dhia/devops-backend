@@ -33,8 +33,9 @@ build:
   image: docker
   services:
     - docker:dind
-  #before_script:
+  before_script:
   # Connexion au registre Harbor
+  - unset DOCKER_HOST
   # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
   # Si nécessaire, vous pouvez ajouter des commandes pour récupérer et mettre à jour les certificats CA
   script:
