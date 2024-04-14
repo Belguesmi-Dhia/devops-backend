@@ -41,7 +41,7 @@ build:
   script:
     - echo "Compiling the code..."
     - echo "Compile complete."
-    - docker build -t village:latest .
+    - docker build -t village-comptable-backend-village:latest .
     - docker push $IMAGE_NAME:$IMAGE_TAG
 
 # Services requis pour les tests
