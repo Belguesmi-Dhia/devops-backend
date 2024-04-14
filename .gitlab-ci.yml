@@ -28,6 +28,7 @@ sonarqube:
     -Dsonar.host.url=http://148.113.13.10:9000 \
     -Dsonar.login=village
 
+
   
 
 # Job de build
