@@ -15,6 +15,7 @@ variables:
   DOCKER_TLS_CERTDIR: "/certs"
   Container_test: $CI_reg_image:latest
 
+
 #sonarqube:
  # tags:
    # - stage
