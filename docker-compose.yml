@@ -27,8 +27,8 @@ services:
       MYSQL_ROOT_PASSWORD: example
       MYSQL_DATABASE: village_db
       MYSQL_PASSWORD: example
-    #ports:
-     # - 3306:3306
+    ports:
+      - 3306:3306
 
   phpmyadmin:
     image: phpmyadmin:latest
