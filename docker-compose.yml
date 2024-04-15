@@ -1,6 +1,7 @@
 version: '3.1'
 services:
   village:
+    image: village-dhia
     container_name: village
     restart: always
     build: .
@@ -14,7 +15,7 @@ services:
     environment:
       - APP_URL=http://0.0.0.0:8000
     command: >
-      bash -c "sleep 5 && composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0"
+      bash -c " composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0"
 
   village_db:
     image: mysql:8.3.0
@@ -26,8 +27,8 @@ services:
       MYSQL_ROOT_PASSWORD: example
       MYSQL_DATABASE: village_db
       MYSQL_PASSWORD: example
-    #ports:
-     # - 3306:3306
+    ports:
+      - 3306:3306
 
   phpmyadmin:
     image: phpmyadmin:latest
