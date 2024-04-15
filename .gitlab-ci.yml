@@ -5,7 +5,6 @@ stages:
   #- test
   #- deploy
   
-
 variables:
   #IMAGE_NAME: village
  # IMAGE_TAG: latest
