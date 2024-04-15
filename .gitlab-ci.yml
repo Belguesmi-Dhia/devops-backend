@@ -13,7 +13,7 @@ variables:
   MYSQL_ROOT_PASSWORD: $mysql_password
   #docker
   DOCKER_TLS_CERTDIR: "/certs"
-
+  Container-test: $CI_reg_image:latest
 
 #sonarqube:
  # tags:
@@ -38,11 +38,15 @@ build:
   - unset DOCKER_HOST
   # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
   # Si nécessaire, vous pouvez ajouter des commandes pour récupérer et mettre à jour les certificats CA
+  
   script:
     - echo "Compiling the code..."
     - echo "Compile complete."
-    - docker build -t village:latest .
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+    #- docker build -t village:latest .
+    #- docker push $IMAGE_NAME:$IMAGE_TAG
+    - docker login -u $CI_REGISTRY_USER -p  $CI_REGISTRY_PASSWD  $CI_REGISTRY
+    - docker build -t $Container-test .
+    - docker push $Container-test
 
 # Services requis pour les tests
 #services:
