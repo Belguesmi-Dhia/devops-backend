@@ -26,25 +26,29 @@ variables:
   
 
 # Job de build
-build:
-  tags:
-    - stage
+image: docker:latest
+
+services:
+  - docker:dind
+
+before_script:
+  - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+
+build-master:
   stage: build
-  image: docker
-  services:
-    - docker:dind
-  only:
-      - master
-  before_script:
-  # Connexion au registre Harbor
-  - unset DOCKER_HOST
-  # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
-  # Si nécessaire, vous pouvez ajouter des commandes pour récupérer et mettre à jour les certificats CA
   script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
-    - docker build -t village:latest .
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+    - docker build --pull -t "$CI_REGISTRY_IMAGE" .
+    - docker push "$CI_REGISTRY_IMAGE"
+  only:
+    - master
+
+build:
+  stage: build
+  script:
+    - docker build --pull -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
+  except:
+    - master
 
 # Services requis pour les tests
 #services:
