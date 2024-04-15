@@ -44,7 +44,7 @@ build:
     - echo "Compile complete."
     #- docker build -t village:latest .
     #- docker push $IMAGE_NAME:$IMAGE_TAG
-    - docker login -u $CI_REGISTRY_USER -p  $CI_REGISTRY_PASSWD  $CI_REGISTRY
+    - docker login -u $CI_REGISTRY_USER -p  $CI_REGISTRY_PASSWORD  $CI_REGISTRY
     - docker build -t $Container_test .
     - docker push $Container_test
 
