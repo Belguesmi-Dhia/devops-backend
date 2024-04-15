@@ -34,6 +34,8 @@ build:
   image: docker
   services:
     - docker:dind
+  only:
+      - master
   before_script:
   # Connexion au registre Harbor
   - unset DOCKER_HOST
