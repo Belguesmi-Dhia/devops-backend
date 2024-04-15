@@ -1,10 +1,11 @@
 # Définition des étapes de pipeline
-stages:
-  #- sonarqube
+#stages:
+ # - sonarqube
   #- build
   #- test
-  #- deploy
+ # - deploy
   
+
 variables:
   #IMAGE_NAME: village
  # IMAGE_TAG: latest
@@ -14,9 +15,8 @@ variables:
   #docker
   DOCKER_TLS_CERTDIR: "/certs"
 
-
 #sonarqube:
-  #tags:
+ # tags:
    # - stage
   #stage: sonarqube
   #image: sonarsource/sonar-scanner-cli:latest
@@ -26,48 +26,43 @@ variables:
   
 
 # Job de build
-image: docker:latest
-
-services:
-  - docker:dind
-
-before_script:
-  - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
-
-build-master:
-  stage: build
-  script:
-    - docker build --pull -t "$CI_REGISTRY_IMAGE" .
-    - docker push "$CI_REGISTRY_IMAGE"
-  only:
-    - master
-
 build:
+  tags:
+    - stage
   stage: build
+  image: docker
+  services:
+    - docker:dind
+  before_script:
+  # Connexion au registre Harbor
+  - unset DOCKER_HOST
+  # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
+  # Si nécessaire, vous pouvez ajouter des commandes pour récupérer et mettre à jour les certificats CA
   script:
-    - docker build --pull -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG" .
-    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
-  except:
-    - master
+    - echo "Compiling the code..."
+    - echo "Compile complete."
+    - docker build -t village:latest .
+    - docker push $IMAGE_NAME:$IMAGE_TAG
 
 # Services requis pour les tests
 #services:
-  #- mysql:8.3.0
+ # - mysql:8.3.0
 
 # Job de test
 #test:
  # stage: test
   #script:
-   # # run laravel tests
-    #- php vendor/bin/phpunit --coverage-text --colors=never
+    # run laravel tests
+   # - php vendor/bin/phpunit --coverage-text --colors=never
 
     #- npm test
 
 # Job de déploiement
 #deploy:
-  #tags:
-   # - stage
+ # tags:
+  #  - stage
   #stage: deploy
   #script:
    # - docker run -d --name vil -p 9005:8000 village
-  #environment: production
+#  environment: production
+
