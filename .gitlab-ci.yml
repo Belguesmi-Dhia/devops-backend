@@ -46,7 +46,7 @@ build:
     #- docker push $IMAGE_NAME:$IMAGE_TAG
     #- docker login -u $CI_REGISTRY_USER -p  $CI_REGISTRY_PASSWORD  $CI_REGISTRY
    # - docker info
-    - docker build -t CI_REGISTRY_IMAGE . 
+    - docker build -t docker . 
     - docker push $IMAGE_TAG 
 # Services requis pour les tests
 #services:
