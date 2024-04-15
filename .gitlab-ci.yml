@@ -13,7 +13,7 @@ variables:
   MYSQL_ROOT_PASSWORD: $mysql_password
   #docker
   DOCKER_TLS_CERTDIR: "/certs"
-  Container-test: $CI_reg_image:latest
+  Container_test: $CI_reg_image:latest
 
 #sonarqube:
  # tags:
@@ -45,8 +45,8 @@ build:
     #- docker build -t village:latest .
     #- docker push $IMAGE_NAME:$IMAGE_TAG
     - docker login -u $CI_REGISTRY_USER -p  $CI_REGISTRY_PASSWD  $CI_REGISTRY
-    - docker build -t $Container-test .
-    - docker push $Container-test
+    - docker build -t $Container_test .
+    - docker push $Container_test
 
 # Services requis pour les tests
 #services:
