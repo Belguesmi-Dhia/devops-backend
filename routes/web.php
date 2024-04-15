@@ -16,3 +16,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/login', function () {
+    // Logique de la page de connexion
+});
+
+Route::get('/home', function () {
+    // Logique de la page de connexion
+});
+Route::post('/register', [App\Http\Controllers\auth\AuthController::class, 'register']);

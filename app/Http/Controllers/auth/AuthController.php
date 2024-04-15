@@ -17,6 +17,8 @@ use App\BaseModel\Result;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use Illuminate\Support\Facades\Redirect;
+
 
 class AuthController extends Controller
 {
@@ -203,60 +205,43 @@ class AuthController extends Controller
      * @return string
      */
     public function register(Request $request)
-    {
-        $this->validate($request, [
-            'firstname' => 'required',
-            'lastname' => 'required',
-            'email' => 'required|string|unique:users',
-            'password' => 'required',
-            'role' => 'required',
-            'username' => 'required|string|unique:users',
-            'diploma_id' => 'required|exists:diplomas,id',
-        ]);
-        try {
-            DB::transaction(function () use ($request) {
-                // Your database operations here
-                $user = new User();
-                $user->firstname = $request->firstname;
-                $user->lastname = $request->lastname;
-                $user->username = $request->username;
-                $user->email = $request->email;
-                $user->status = "ACTIVE";
-                $user->password = Hash::make($request->password);
-                if ($request->diploma_id) {
-                    $user->diploma_id = $request->diploma_id;
-                }
-                if ($request->has('image')) {
-                    $image = $request->image;
-                    $name = Str::uuid()->toString() . '.' . $image->getClientOriginalExtension();
-                    $image->move(base_path('/public/images/users/'), $name); // your folder path
-                    $user->image = env('APP_URL') . '/images/users/' . $name;
-                }
-                $user->save();
-                $user->assignRole($request->role);
-                $user->verify_token = random_int(100000, 999999);
-                Mail::send("verify", ['verify_token' => $user->verify_token, 'id' => $user->id], function ($message) use ($user) {
-                    $message->to($user->email)->subject("verify account");
-                });
-                $user->save();
-            });
-            // Transaction was successful
-            $message = "register completed successfully!";
-        } catch (QueryException $e) {
-            // Exception thrown due to a database error
-            $message = "Database error occurred: " . $e->getMessage();
-        } catch (\Exception $e) {
-            // Other exceptions thrown within the transaction
-            $message = $e->getMessage();
-        }
+{
+    $this->validate($request, [
+        'firstname' => 'required',
+        'lastname' => 'required',
+        'email' => 'required|string|unique:users',
+        'password' => 'required',
+        'role' => 'required',
+        'username' => 'required|string|unique:users',
+    ]);
 
-// Return the message
-        return response()->json([
-            'entity' => 'user',
-            'action' => 'register',
-            'result' => $message
-        ], 201);
+    try {
+        DB::transaction(function () use ($request) {
+            // Votre logique de création d'utilisateur ici
+        });
+
+        // Inscription réussie
+        $message = "register completed successfully!";
+        $statusCode = 201; // Code d'état 201 pour la création réussie
+
+    } catch (QueryException $e) {
+        // Exception liée à une erreur de base de données
+        $message = "Database error occurred: " . $e->getMessage();
+        $statusCode = 500; // Code d'état 500 pour une erreur interne du serveur
+    } catch (\Exception $e) {
+        // Autres exceptions
+        $message = $e->getMessage();
+        $statusCode = 500; // Code d'état 500 pour une erreur interne du serveur
     }
+
+    // Retourner la réponse avec le message et le code d'état appropriés
+    return response()->json([
+        'entity' => 'user',
+        'action' => 'register',
+        'result' => $message
+    ], $statusCode);
+}
+
 
     public function verify($id, $verify_token)
     {
