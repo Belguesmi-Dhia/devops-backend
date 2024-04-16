@@ -48,8 +48,8 @@ build:
       #- docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      # - docker build -t $IMAGE_TAG .
      
-    - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
+   # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
 
-      - docker build -t villageds .
-      - docker push villageds
+      - docker build -t villagedsss .
+      #- docker push villageds
 
