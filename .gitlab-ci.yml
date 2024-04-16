@@ -47,6 +47,9 @@ build:
      # - unset DOCKER_HOST
       #- docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      # - docker build -t $IMAGE_TAG .
+    - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
+
+
       - docker build -t villageds .
-     # - docker push villagedd
+      - docker push villageds
 
