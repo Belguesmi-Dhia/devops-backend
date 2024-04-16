@@ -1,5 +1,5 @@
 stages:       
-  # - sonarqube  
+   - sonarqube  
   #- checkout        
    - build
   # - test
@@ -13,14 +13,20 @@ stages:
 #     - echo "Compiling the code..."
 #     - git clone http://gitlab.webify.pro/pfe-2024/bobexpress-backend.git
 
-# sonarqube-job:
-#   tags:
-#     - stage
-#   stage: sonarqube
-#   image: sonarsource/sonar-scanner-cli:latest
-#   #image: sonarqube:8.9.7-community
-#   script:
-#     - sonar-scanner -Dsonar.projectKey=pfeBob -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=3ae14fc15180dacae93a712e7f48da299ba8de98
+ sonarqube-job:
+  tags:
+    - stage
+  stage: sonarqube
+  image:
+    name: sonarqube:8.9.7-community
+    entrypoint: [""]
+  script:
+    - sonar-scanner \
+      -Dsonar.projectKey=village \
+      -Dsonar.sources=. \
+      -Dsonar.host.url=http://148.113.13.10:9000 \
+      -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
+
 
 
 
