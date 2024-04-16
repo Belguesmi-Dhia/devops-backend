@@ -50,7 +50,6 @@ build:
      
     - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
 
-
       - docker build -t villageds .
       - docker push villageds
 
