@@ -31,6 +31,7 @@ variables:
   #CI_REGISTRY_USER: "aminamhadhbi"
   #CI_REGISTRY_PASSWORD: "213JFT5930" 
   DOCKER_HOST: tcp://docker:2375
+  HARBOR_HOST: https://http:148.113.13.10:8080/v2/
 
   DOCKER_TLS_CERTDIR: ""
 build:
@@ -45,6 +46,7 @@ build:
      
    script:
       - unset DOCKER_HOST
+      - unset HARBOR_HOST
       #- docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      # - docker build -t $IMAGE_TAG .
      
