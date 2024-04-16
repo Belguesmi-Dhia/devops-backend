@@ -21,11 +21,7 @@
     name: sonarqube:8.9.7-community
     entrypoint: [""]
   script:
-    - sonar-scanner \
-      -Dsonar.projectKey=village \
-      -Dsonar.sources=. \
-      -Dsonar.host.url=http://148.113.13.10:9000 \
-      -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
+    - sonar-scanner -Dsonar.projectKey=village  -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000  -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
 
 
 
