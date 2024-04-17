@@ -27,15 +27,10 @@ stages:
 
 
 variables:
-  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
-  #IMAGE_TAG: "$CI_COMMIT_REF_SLUG"  # Using the branch name as the image tag
-  #CI_REGISTRY: "https://index.docker.io/v1/"
-  #CI_REGISTRY_USER: "aminamhadhbi"
-  #CI_REGISTRY_PASSWORD: "213JFT5930" 
+  DOCKER_TLS_CERTDIR: "/certs"
   DOCKER_HOST: tcp://docker:2375
  # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
 
-  DOCKER_TLS_CERTDIR: ""
 build:
    stage: build
    services: 
@@ -49,11 +44,31 @@ build:
    script:
       - unset DOCKER_HOST
      # - unset HARBOR_HOST
-      #- docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+      
      # - docker build -t $IMAGE_TAG .
      
       - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
 
       - docker build -t villagedsss .
       #- docker push villageds
+
+
+# Job de test
+#test:
+ # stage: test
+  #script:
+    # run laravel tests
+   # - php vendor/bin/phpunit --coverage-text --colors=never
+
+    #- npm test
+
+# Job de déploiement
+#deploy:
+ # tags:
+  #  - stage
+  #stage: deploy
+ # script:
+  
+  #  - docker run -d --name vil -p 9005:8000 village
+  #environment: production
 
