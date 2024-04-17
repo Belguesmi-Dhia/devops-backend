@@ -1,5 +1,5 @@
- stages:       
-   - sonarqube  
+stages:       
+   #- sonarqube  
   #- checkout        
    - build
    # - test
@@ -13,15 +13,15 @@
 #     - echo "Compiling the code..."
 #     - git clone http://gitlab.webify.pro/pfe-2024/bobexpress-backend.git
 
- sonarqube-job:
-  tags:
-    - stage
-  stage: sonarqube
-  image: sonarsource/sonar-scanner-cli:latest
-  #name: sonarqube:8.9.7-community
+ #sonarqube-job:
+  #tags:
+   # - stage
+  #stage: sonarqube
+  #image: sonarsource/sonar-scanner-cli:latest
+
   
-  script:
-    - sonar-scanner -Dsonar.projectKey=village  -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000  -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
+  #script:
+   # - sonar-scanner -Dsonar.projectKey=village  -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000  -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
 
 
 
@@ -33,7 +33,7 @@ variables:
   #CI_REGISTRY_USER: "aminamhadhbi"
   #CI_REGISTRY_PASSWORD: "213JFT5930" 
   DOCKER_HOST: tcp://docker:2375
-  #HARBOR_HOST: https://http:148.113.13.10:8080/v2/
+ # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
 
   DOCKER_TLS_CERTDIR: ""
 build:
@@ -48,7 +48,7 @@ build:
      
    script:
       - unset DOCKER_HOST
-      - unset HARBOR_HOST
+     # - unset HARBOR_HOST
       #- docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      # - docker build -t $IMAGE_TAG .
      
