@@ -29,7 +29,6 @@ cache:
    # - sonar-scanner -Dsonar.projectKey=village  -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000  -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
 
 
-
 variables:
   CI_REGISTRY: "https://index.docker.io/v1/"
   CI_REGISTRY_USER: "aminamhadhbi"
