@@ -32,6 +32,10 @@ cache:
 
 
 variables:
+
+  CI_REGISTRY_USER: "dhiabelguesmi"
+  CI_REGISTRY_PASSWORD: "Kara23dhia+" 
+
   DOCKER_TLS_CERTDIR: "/certs"
   DOCKER_HOST: tcp://docker:2375
  # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
@@ -52,10 +56,13 @@ build:
       
      # - docker build -t $IMAGE_TAG .
      
-      - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
+      #- docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
+      - docker login  -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
 
-      - docker build -t villagedsss .
-      #- docker push villageds
+
+
+      - docker build -t village .
+      - docker push village
 
 
 phpunit:
