@@ -63,7 +63,7 @@ build:
       - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
 
 
-      - docker build -t village:latest .
+      - docker build -t aminamhadhbi/village:latest .
       #- docker push village
 
 
