@@ -2,8 +2,13 @@ stages:
    #- sonarqube  
   #- checkout        
    - build
-   # - test
+   - test
   # - deploy
+
+cache:
+  paths:
+    - vendor/
+    - node_modules/
   
 # checkout:
 #   tags:
@@ -53,14 +58,11 @@ build:
       #- docker push villageds
 
 
-# Job de test
-#test:
- # stage: test
-  #script:
-    # run laravel tests
-   # - php vendor/bin/phpunit --coverage-text --colors=never
-
-    #- npm test
+phpunit:
+  stage: test
+  image: php:latest
+  script:
+    - php vendor/bin/phpunit --coverage-text --colors=never
 
 # Job de déploiement
 #deploy:
