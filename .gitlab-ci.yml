@@ -79,7 +79,6 @@ phpunit:
   #  - stage
   #stage: deploy
  # script:
-  
-  #  - docker run -d --name vil -p 9005:8000 village
+    #  - docker run -d --name vil -p 9005:8000 village
   #environment: production
 
