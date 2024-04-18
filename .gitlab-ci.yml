@@ -30,7 +30,6 @@ cache:
 
 
 
-
 variables:
 
   CI_REGISTRY_USER: "dhiabelguesmi"
