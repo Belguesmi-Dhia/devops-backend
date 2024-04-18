@@ -61,7 +61,7 @@ build:
 
 
 
-      - docker build -t village .
+      - docker build -t dhiabelguesmi/village:latest .
       - docker push village
 
 
