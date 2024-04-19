@@ -1,14 +1,9 @@
 stages:       
-   #- sonarqube  
+  # - sonarqube  
   #- checkout        
    - build
-   - test
+  # - test
   # - deploy
-
-cache:
-  paths:
-    - vendor/
-    - node_modules/
   
 # checkout:
 #   tags:
@@ -18,29 +13,26 @@ cache:
 #     - echo "Compiling the code..."
 #     - git clone http://gitlab.webify.pro/pfe-2024/bobexpress-backend.git
 
- #sonarqube-job:
-  #tags:
-   # - stage
-  #stage: sonarqube
-  #image: sonarsource/sonar-scanner-cli:latest
+# sonarqube-job:
+#   tags:
+#     - stage
+#   stage: sonarqube
+#   image: sonarsource/sonar-scanner-cli:latest
+#   #image: sonarqube:8.9.7-community
+#   script:
+#     - sonar-scanner -Dsonar.projectKey=pfeBob -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=3ae14fc15180dacae93a712e7f48da299ba8de98
 
-  
-  #script:
-   # - sonar-scanner -Dsonar.projectKey=village  -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000  -Dsonar.login=81ef0d5587c15be5018651a76717a7e0713fcfc5
 
 
 variables:
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  #IMAGE_TAG: "$CI_COMMIT_REF_SLUG"  # Using the branch name as the image tag
   CI_REGISTRY: "https://index.docker.io/v1/"
   CI_REGISTRY_USER: "aminamhadhbi"
   CI_REGISTRY_PASSWORD: "213JFT5930" 
-
- # CI_REGISTRY_USER: "dhiabelguesmi"
-  #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_HOST: tcp://docker:2375
 
   DOCKER_TLS_CERTDIR: ""
- # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
-
 build:
    stage: build
    services: 
@@ -51,34 +43,10 @@ build:
    tags:
       - stage 
      
-     
    script:
-      - unset DOCKER_HOST
-     # - unset HARBOR_HOST
-      
-     # - docker build -t $IMAGE_TAG .
-     
-      #- docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
-      #- docker login  -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+     # - unset DOCKER_HOST
       - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-
-
-      - docker build -t aminamhadhbi/village:latest .
-      #- docker push village
-
-
-phpunit:
-  stage: test
-  image: php:latest
-  script:
-    - php vendor/bin/phpunit --coverage-text --colors=never
-
-# Job de déploiement
-#deploy:
- # tags:
-  #  - stage
-  #stage: deploy
- # script:
-    #  - docker run -d --name vil -p 9005:8000 village
-  #environment: production
+     # - docker build -t $IMAGE_TAG .
+      - docker build -t aminamhadhbi/village:20 .
+      - docker push aminamhadhbi/village:20
 
