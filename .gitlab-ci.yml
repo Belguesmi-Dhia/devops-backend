@@ -47,6 +47,6 @@ build:
      # - unset DOCKER_HOST
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      # - docker build -t $IMAGE_TAG .
-      - docker build -t village .
-      - docker push village
+      - docker build -t dhiabelguesmi/village .
+      - docker push dhiabelguesmi/village
 
