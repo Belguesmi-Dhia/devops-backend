@@ -1,5 +1,5 @@
 stages:       
-  # - sonarqube  
+   - sonarqube  
   #- checkout        
    - build
    - test
