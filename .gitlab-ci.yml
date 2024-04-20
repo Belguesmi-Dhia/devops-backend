@@ -1,5 +1,5 @@
 stages:       
-   - sonarqube  
+   #- sonarqube  
   #- checkout        
    - build
    - test
@@ -10,21 +10,21 @@ cache:
     - vendor/
     - node_modules/
 
-sonarqube-job:
-  tags:
-   - stage
-  stage: sonarqube
-  image: sonarsource/sonar-scanner-cli:latest
+#sonarqube-job:
+ # tags:
+   #- stage
+  #stage: sonarqube
+  #image: sonarsource/sonar-scanner-cli:latest
 
   
-  script:
-    - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=181da1c4fae943e16c0a20b3fb2d1d8ece15367f
+  #script:
+   # - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=181da1c4fae943e16c0a20b3fb2d1d8ece15367f
 
 
 variables:
 
-  CI_REGISTRY_USER: "dhiabelguesmi"
-  CI_REGISTRY_PASSWORD: "Kara23dhia+" 
+  #CI_REGISTRY_USER: "dhiabelguesmi"
+  #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
 
@@ -42,8 +42,8 @@ build:
    script:
      # - unset DOCKER_HOST
     # - unset HARBOR_HOST
-      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-      #- docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
+      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+      - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
       - docker build -t dhiabelguesmi/village2 .
       #- docker push dhiabelguesmi/village1
 
