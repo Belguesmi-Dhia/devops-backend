@@ -43,9 +43,8 @@ build:
      # - unset DOCKER_HOST
     # - unset HARBOR_HOST
       #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-      - echo "$REGISTRY_PASS" | docker login -u "$REGISTRY_USER" --password-stdin "$ADDRESS_HARBOR_DHIA"
 
-      #- docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
+      - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
       - docker build -t dhiabelguesmi/village2 .
       #- docker push dhiabelguesmi/village1
 
