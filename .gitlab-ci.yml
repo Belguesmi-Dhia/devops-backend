@@ -53,7 +53,7 @@ phpunit:
   image: php:latest
   script:
   
-    - php vendor/bin/phpunit --coverage-text --colors=never
+    - php artisan  test
 
 # Job de déploiement
 #deploy:
