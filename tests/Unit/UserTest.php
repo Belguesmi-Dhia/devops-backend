@@ -36,20 +36,14 @@ class UserTest extends TestCase
   
    public function test_delete_use()
    {
-       // Créer un utilisateur avec la factory
-       $user = User::factory()->count(1)->make();
+       $user = User::factory()->count(1)->make();   // Créer un utilisateur avec la factory
    
-      
        $user = User::first();
-        // Supprimer l'utilisateur
         if($user){
-            $user->delete();
+            $user->delete();  // Supprimer l'utilisateur
         }
-   
-       // Vérifier que l'utilisateur a été supprimé correctement
-       $this->assertTrue(true);
+       $this->assertTrue(true);       // Vérifier que l'utilisateur a été supprimé correctement
    }
-   
    public function test_it_stores_new_users()
    {
        $response = $this->post('/register', [
