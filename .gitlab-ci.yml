@@ -52,7 +52,6 @@ phpunit:
   stage: test
   image: php:latest
   script:
-  
     - php artisan  test
 
 # Job de déploiement
