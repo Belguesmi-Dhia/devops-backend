@@ -44,7 +44,10 @@ build:
    script:
       #- unset DOCKER_HOST
     # - unset HARBOR_HOST
-      - podman login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+     
+
+      - /usr/bin/podman login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+
       - echo  $ADDRESS_HARBOR_DHIA
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
       - docker build -t dhiabelguesmi/village3 .
