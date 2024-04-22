@@ -52,7 +52,7 @@ phpunit:
   stage: test
   image: php:latest
   script:
-    - export XDEBUG_MODE=coverage
+  
     - php vendor/bin/phpunit --coverage-text --colors=never
 
 # Job de déploiement
