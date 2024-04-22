@@ -44,7 +44,7 @@ build:
       #- unset DOCKER_HOST
     # - unset HARBOR_HOST
      # - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-
+      - echo  $ADDRESS_HARBOR_DHIA
       - docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
       - docker build -t dhiabelguesmi/village3 .
       #- docker push dhiabelguesmi/village1
