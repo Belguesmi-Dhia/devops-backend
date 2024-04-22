@@ -46,7 +46,7 @@ build:
     # - unset HARBOR_HOST
      
 
-      - /usr/bin/podman login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+      -  login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
 
       - echo  $ADDRESS_HARBOR_DHIA
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
