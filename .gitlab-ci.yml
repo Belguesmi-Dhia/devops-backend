@@ -1,67 +1,66 @@
-# Définition des étapes de pipeline
-stages:
-  - sonarqube
-  - build
-  - test
-  - deploy
+stages:       
+   #- sonarqube  
+  #- checkout        
+   - build
+   - test
+  # - deploy
   
+cache:
+  paths:
+    - vendor/
+    - node_modules/
+
+#sonarqube-job:
+ # tags:
+   #- stage
+  #stage: sonarqube
+  #image: sonarsource/sonar-scanner-cli:latest
+
+  
+  #script:
+   # - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=181da1c4fae943e16c0a20b3fb2d1d8ece15367f
+
 
 variables:
-  #IMAGE_NAME: village
- # IMAGE_TAG: latest
-  # Variables supplémentaires pour les tests
-  MYSQL_DATABASE: $mysql_database
-  MYSQL_ROOT_PASSWORD: $mysql_password
-  #docker
-  DOCKER_TLS_CERTDIR: "/certs"
 
-sonarqube:
-  tags:
-    - stage
-  stage: sonarqube
-  image: sonarsource/sonar-scanner-cli:latest
-  #image: sonarqube:8.9.7-community
-  script: sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=47b78ec09e4116d215a9563bbf66f79e657183e2
-
+  CI_REGISTRY_USER: "dhiabelguesmi"
+  CI_REGISTRY_PASSWORD: "Kara23dhia+" 
+  DOCKER_HOST: tcp://docker:2375
+   # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
+  DOCKER_TLS_CERTDIR: ""
   
+#build:
+ #  stage: build
+  # services: 
+   #   - docker:dind
+   #image: docker
+   #only:
+    #  - master
+   #tags:
+    #  - stage 
+     
+   #script:
+      #- unset DOCKER_HOST
+    # - unset HARBOR_HOST
+    #  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
 
-# Job de build
-build:
-  tags:
-    - stage
-  stage: build
-  image: docker
-  services:
-    - docker:dind
-  before_script:
-  # Connexion au registre Harbor
-  - unset DOCKER_HOST
-  # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS http://$ADDRESS_HARBOR_DHIA:8080
-  # Si nécessaire, vous pouvez ajouter des commandes pour récupérer et mettre à jour les certificats CA
-  script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
-    - docker build -t village-comptable-backend-village:latest .
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+      #- docker login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
+     # - docker build -t dhiabelguesmi/village3 .
+      #- docker push dhiabelguesmi/village1
 
-# Services requis pour les tests
-services:
-  - mysql:8.3.0
-
-# Job de test
-test:
+phpunit:
   stage: test
+  image: php:latest
   script:
-    # run laravel tests
-    - php vendor/bin/phpunit --coverage-text --colors=never
-
-    - npm test
+  
+    - php artisan  test
 
 # Job de déploiement
-deploy:
-  tags:
-    - stage
-  stage: deploy
-  script:
-    - docker run -d --name vil -p 9005:8000 village
-  environment: production
+#deploy:
+ # tags:
+  #  - stage
+  #stage: deploy
+ # script:
+    #  - docker run -d --name vil -p 9005:8000 village
+  #environment: production
+
