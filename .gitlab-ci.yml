@@ -60,7 +60,7 @@ build:
 security_scan:
   stage: scan
   before_script:
-    - apk add curl 
+   
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
   script:
     - curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/master/contrib/install.sh | sh -s -- -b /usr/local/bin 
