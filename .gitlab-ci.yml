@@ -40,8 +40,8 @@ variables:
   tags:
     - stage
   script:
-    - trivy --no-progress --output scanning-report.json  $DOCKER_CI_IMAG:latest
-    - trivy --exit-code 1 --no-progress --severity CRITICAL    $DOCKER_CI_IMAGE:latest
+    - trivy --output scanning-report.json  $DOCKER_CI_IMAGE:latest
+    - trivy --exit-code 1 --severity CRITICAL    $DOCKER_CI_IMAGE:latest
   artifacts:
     reports:
       container_scanning: scanning-report.json
