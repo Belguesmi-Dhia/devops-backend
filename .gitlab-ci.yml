@@ -24,6 +24,7 @@ variables:
 
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
+  DOCKER_CI_IMAGE:  dhiabelguesmi/village4
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
@@ -46,18 +47,18 @@ build:
       #- echo  $ADDRESS_HARBOR_DHIA
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
      
-      - docker build -t dhiabelguesmi/village4 .
+      - docker build -t $DOCKER_CI_IMAGE .
       - docker-compose up -d 
    
       - docker ps
       - docker image ls
-      - docker push dhiabelguesmi/village4
+      - docker push $DOCKER_CI_IMAGE
 
 phpunit:
   
     before_script:
     
-        - docker run -d dhiabelguesmi/village4
+        - docker run -d $DOCKER_CI_IMAGE
 
     script:
         - docker exec app ./vendor/bin/phpunit 
