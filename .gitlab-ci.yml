@@ -26,7 +26,7 @@ variables:
 
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
-  CI_REGISTRY: "https://hub.docker.com/"
+  CI_REGISTRY: "https://index.docker.io/v1/"
  # DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
   DOCKER_TLS_CERTDIR: ""
