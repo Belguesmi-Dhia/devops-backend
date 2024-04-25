@@ -17,7 +17,6 @@ cache:
   #stage: sonarqube
   #image: sonarsource/sonar-scanner-cli:latest
 
-  
   #script:
    # - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=181da1c4fae943e16c0a20b3fb2d1d8ece15367f
 
@@ -40,7 +39,6 @@ build:
       - master
    tags:
       - stage 
-     
      
    script:
       #- unset DOCKER_HOST
