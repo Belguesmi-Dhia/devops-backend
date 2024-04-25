@@ -5,7 +5,6 @@ stages:
    - test
   # - deploy
   
-  
 cache:
   paths:
     - vendor/
