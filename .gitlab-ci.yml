@@ -60,7 +60,7 @@ security_scan:
   services:
     - docker:dind
   tags:
-    - docker
+    - stage
   script:
     - trivy --no-progress --output scanning-report.txt   dhiabelguesmi/village4:latest
   artifacts:
