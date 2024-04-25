@@ -3,6 +3,7 @@ stages:
   #- checkout        
    - build
    - test
+   - scan
   # - deploy
   
 cache:
@@ -25,7 +26,7 @@ variables:
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  dhiabelguesmi/village4
-  IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA
+  TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
@@ -50,14 +51,24 @@ build:
       #- echo  $ADDRESS_HARBOR_DHIA
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      
-      - docker build -t $DOCKER_CI_IMAGE .
+      - docker build -t $TEST_IMAGE .
       - docker-compose up -d 
       - docker ps
       - docker image ls 
-      - docker push $DOCKER_CI_IMAGE
+      - docker push $TEST_IMAGE
   
-include:
-  - template: Container-Scanning.gitlab-ci.yml
+security_scan:
+  stage: scan
+  before_script:
+    - apk add curl 
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+  script:
+    - curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/master/contrib/install.sh | sh -s -- -b /usr/local/bin 
+    - trivy --no-progress --output scanning-report.txt  
+  artifacts:
+    reports:
+      container_scanning: scanning-repoort.txt
+     
 
 
 #trivy_scan:
