@@ -67,8 +67,6 @@ test:
     - stage 
    
   script:
- 
-    - docker ps 
     - php artisan test
 
 #phpunit:
