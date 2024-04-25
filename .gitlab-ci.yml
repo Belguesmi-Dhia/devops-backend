@@ -67,7 +67,7 @@ test:
     - stage 
    
   script:
-    - docker compose up -d
+ 
     - docker ps 
     - php artisan test
 
