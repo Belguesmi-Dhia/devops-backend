@@ -30,21 +30,6 @@ variables:
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
   DOCKER_TLS_CERTDIR: ""
 
-.scanning-template: &scanning-template
-  stage: test
-  image:
-    name: aquasec/trivy:latest
-    entrypoint: [""]
-  services:
-    - docker:dind
-  tags:
-    - stage
-  script:
-    - trivy $DOCKER_CI_IMAGE:latest
-    - trivy --exit-code 1 --severity CRITICAL $DOCKER_CI_IMAGE:latest
-  artifacts:
-    reports:
-      container_scanning: scanning-report.json
 
   
 build:
@@ -69,22 +54,21 @@ build:
       - docker ps
       - docker image ls 
       - docker push $DOCKER_CI_IMAGE
-   except:
-       variables:
-        - $SCHEDULED_PIPELINE
+  
 
 
 
-security_scan:
-  <<: *scanning-template
-  except:
-    variables:
-      - $SCHEDULED_PIPELINE
-security_scan:on-schedule:
-  <<: *scanning-template
+trivy_scan:
   only:
-    variables:
-      - $SCHEDULED_PIPELINE == "security_scan"
+    - master
+  tags:
+  - stage 
+   
+  stage: test
+  image: aquasec/trivy:0.20.0
+  script:
+    - trivy --exit-code 1 --severity HIGH,CRITICAL image your-image:latest
+
 
 
 #test:
