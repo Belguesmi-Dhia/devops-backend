@@ -54,6 +54,21 @@ build:
       - docker image ls
       - docker push dhiabelguesmi/village3
 
+
+
+test:
+  stage: test
+  services: 
+    - docker:dind
+  image: dhiabelguesmi/village3:latest  # Utilisez l'image que vous avez construite et poussée
+  only:
+    - master
+  tags:
+    - stage 
+   
+  script:
+    - php artisan test
+
 #phpunit:
  # stage: test
   #image: php:latest
