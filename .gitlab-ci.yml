@@ -56,10 +56,7 @@ build:
 
 phpunit:
   
-    before_script:
     
-        - docker run -d $DOCKER_CI_IMAGE
-
     script:
         - docker exec app ./vendor/bin/phpunit 
   
