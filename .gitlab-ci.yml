@@ -48,8 +48,8 @@ build:
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
       #- echo  $ADDRESS_HARBOR_DHIA
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
-      - docker-compose up -d 
       - docker build -t dhiabelguesmi/village4 .
+      - docker-compose up -d 
       - docker ps
       - docker image ls
       - docker push dhiabelguesmi/village4
