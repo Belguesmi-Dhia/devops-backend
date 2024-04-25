@@ -48,7 +48,6 @@ build:
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
      
       - docker build -t dhiabelguesmi/village4 .
-      - php artisan migrate:fresh --seed
       - docker-compose up -d 
       - docker ps
       - docker image ls
