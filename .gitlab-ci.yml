@@ -67,7 +67,7 @@ trivy_scan:
   stage: test
   image: aquasec/trivy:0.20.0
   script:
-    - trivy --exit-code 1 --severity HIGH,CRITICAL image your-image:latest
+    - trivy --exit-code 1 --severity HIGH,CRITICAL image dhiabelguesmi/village4:latest
 
 
 
