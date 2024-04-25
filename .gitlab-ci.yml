@@ -49,7 +49,7 @@ build:
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS $ADDRESS_HARBOR_DHIA
      
       - docker build -t dhiabelguesmi/village4 .
-      - docker-compose up -d 
+    
       - docker ps
       - docker image ls
       - docker push dhiabelguesmi/village4
