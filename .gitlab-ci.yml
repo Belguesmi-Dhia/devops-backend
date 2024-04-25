@@ -32,9 +32,9 @@ variables:
   
 build:
    stage: build
-   #services: 
-    #  - docker:dind
-   #image: docker
+   services: 
+      - docker:dind
+   image: docker
    only:
       - master
    tags:
