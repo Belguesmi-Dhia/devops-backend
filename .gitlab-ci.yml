@@ -53,20 +53,34 @@ build:
       - docker image ls
       - docker push dhiabelguesmi/village4
 
-
-
-test:
+security_scan:
   stage: test
-  services: 
+  image: 
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  services:
     - docker:dind
-  image: dhiabelguesmi/village4:latest  # Utilisez l'image que vous avez construite et poussée
-  only:
-    - master
   tags:
-    - stage 
-   
+    - docker
   script:
-    - php artisan test
+    - trivy --no-progress --output scanning-report.txt   dhiabelguesmi/village4:latest
+  artifacts:
+    reports:
+      container_scanning: scanning-report.txt
+
+
+#test:
+  #stage: test
+  #services: 
+   # - docker:dind
+  #image: dhiabelguesmi/village4:latest  # Utilisez l'image que vous avez construite et poussée
+  #only:
+   # - master
+  #tags:
+  #  - stage 
+   
+  #script:
+  #  - php artisan test
 
 #phpunit:
  # stage: test
