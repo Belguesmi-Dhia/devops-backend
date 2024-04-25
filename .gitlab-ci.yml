@@ -48,24 +48,35 @@ build:
      
       - docker build -t dhiabelguesmi/village4 .
       - docker-compose up -d 
+   
       - docker ps
       - docker image ls
       - docker push dhiabelguesmi/village4
 
-security_scan:
-  stage: test
-  image: 
-    name: aquasec/trivy:latest
-    entrypoint: [""]
-  services:
-    - docker:dind
-  tags:
-    - stage
-  script:
-    - trivy --no-progress --output scanning-report.txt   dhiabelguesmi/village4:latest
-  artifacts:
-    reports:
-      container_scanning: scanning-report.txt
+phpunit:
+  
+    before_script:
+    
+        - docker run -d dhiabelguesmi/village4
+
+    script:
+        - docker exec app ./vendor/bin/phpunit 
+  
+
+#security_scan:
+ # stage: test
+  #image: 
+   # name: aquasec/trivy:latest
+    #entrypoint: [""]
+  #services:
+   # - docker:dind
+  #tags:
+   # - stage
+  #script:
+   # - trivy --no-progress --output scanning-report.txt   dhiabelguesmi/village4:latest
+  #artifacts:
+   # reports:
+    #  container_scanning: scanning-report.txt
 
 
 #test:
