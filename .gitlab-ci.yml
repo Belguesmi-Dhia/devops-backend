@@ -25,6 +25,7 @@ variables:
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  dhiabelguesmi/village4
+  IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
@@ -55,17 +56,19 @@ build:
       - docker image ls 
       - docker push $DOCKER_CI_IMAGE
   
+include:
+  - template: Container-Scanning.gitlab-ci.yml
 
 
-trivy_scan:
-  only:
-    - master
-  tags:
-    - stage 
-  stage: test
-  image: aquasec/trivy:0.20.0
-  script:
-    - trivy image --exit-code 1 --severity HIGH,CRITICAL dhiabelguesmi/village4:latest
+#trivy_scan:
+ # only:
+  #  - master
+  #tags:
+   # - stage 
+  #stage: test
+  #image: aquasec/trivy:0.20.0
+  #script:
+   # - trivy image --exit-code 1 --severity HIGH,CRITICAL dhiabelguesmi/village4:latest
 
 
 
