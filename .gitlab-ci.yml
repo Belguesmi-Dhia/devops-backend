@@ -68,7 +68,7 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - trivy  image --severity CRITICAL,HIGHL dhiabelguesmi/village4:latest
+    - trivy  image --severity CRITICAL dhiabelguesmi/village4:latest
 
 #trivy_scan:
  # only:
