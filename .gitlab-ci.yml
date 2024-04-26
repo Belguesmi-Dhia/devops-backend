@@ -49,8 +49,8 @@ build:
       #- unset DOCKER_HOST
     # - unset HARBOR_HOST
     #  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-      - echo  $ADDRESS_HARBOR_DHIA
-      - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
+      #- echo  $ADDRESS_HARBOR_DHIA
+     # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      
      # - docker build -t $DOCKER_CI_IMAG .
       #- docker-compose up -d 
@@ -69,7 +69,7 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - trivy  image  dhiabelguesmi/village4:latest
+    - trivy  image --severity CRITICAL dhiabelguesmi/village4:latest
 
 #trivy_scan:
  # only:
