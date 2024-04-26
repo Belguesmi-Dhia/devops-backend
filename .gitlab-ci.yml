@@ -1,7 +1,7 @@
 stages:       
    #- sonarqube  
   #- checkout        
-   - build
+  # - build
    - test
    - trivy
    #- scan
