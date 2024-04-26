@@ -35,17 +35,16 @@ variables:
 
 
   
-build:
-   stage: build
-   services: 
-      - docker:dind
-   image: docker
-   only:
-      - master
-   tags:
-      - stage 
-     
-   script:
+#build:
+  # stage: build
+   #services: 
+   #   - docker:dind
+   #image: docker
+  # only:
+   #   - master
+  # tags:
+   #   - stage  
+   #script:
       #- unset DOCKER_HOST
     # - unset HARBOR_HOST
     #  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
