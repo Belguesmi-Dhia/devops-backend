@@ -1,9 +1,10 @@
 stages:       
    #- sonarqube  
   #- checkout        
-   - build
+   #- build
    - test
-   - scan
+   - trivy
+   #- scan
   # - deploy
   
 cache:
@@ -26,7 +27,7 @@ variables:
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  dhiabelguesmi/village4
-  TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
+  #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
@@ -34,42 +35,41 @@ variables:
 
 
   
-build:
-   stage: build
-   services: 
-      - docker:dind
-   image: docker
-   only:
-      - master
-   tags:
-      - stage 
+#build:
+ #  stage: build
+  # services: 
+   #   - docker:dind
+   #image: docker
+   #only:
+    #  - master
+   #tags:
+    #  - stage 
      
-   script:
+   #script:
       #- unset DOCKER_HOST
     # - unset HARBOR_HOST
-      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+    #  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
       #- echo  $ADDRESS_HARBOR_DHIA
      # - podman login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      
-      - docker build -t $TEST_IMAGE .
-      - docker-compose up -d 
-      - docker ps
-      - docker image ls 
-      - docker push $TEST_IMAGE
+     # - docker build -t $DOCKER_CI_IMAG .
+      #- docker-compose up -d 
+      #- docker ps
+      #- docker image ls 
+      #- docker push $DOCKER_CI_IMAG
   
-security_scan:
-  stage: scan
-  before_script:
-   
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-  script:
-    - curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/master/contrib/install.sh | sh -s -- -b /usr/local/bin 
-    - trivy --no-progress --output scanning-report.txt  
-  artifacts:
-    reports:
-      container_scanning: scanning-repoort.txt
-     
 
+trivy_scan:
+  only:
+   - master
+  tags:
+   - stage 
+  stage: trivy
+  image: 
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - trivy fs .
 
 #trivy_scan:
  # only:
