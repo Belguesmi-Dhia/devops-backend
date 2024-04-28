@@ -101,7 +101,7 @@ phpunit:
   tags:
     - stage 
   script:
-    - cp .env.example .env
+    #- cp .env.example .env
     - composer install
     - php artisan key:generate
     - php artisan migrate
