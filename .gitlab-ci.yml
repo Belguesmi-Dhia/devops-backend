@@ -95,11 +95,17 @@ trivy_scan:
   #script:
   #  - php artisan test
 
-#phpunit:
- # stage: test
-  #image: php:latest
-  #script:
-   # - php artisan  test
+phpunit:
+  stage: test
+  image: dhiabelguesmi/village4:latest
+  tags:
+    - stage 
+  script:
+    - cp .env.example .env
+    - composer install
+    - php artisan key:generate
+    - php artisan migrate
+    - php artisan  test
 
 # Job de déploiement
 #deploy:
