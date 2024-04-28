@@ -26,7 +26,7 @@ variables:
 
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
-  DOCKER_CI_IMAG:  dhiabelguesmi/village4
+  DOCKER_CI_IMAGE:  dhiabelguesmi/village4
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
@@ -45,17 +45,17 @@ build:
    tags:
       - stage  
    script:
-      - unset DOCKER_HOST
+      #- unset DOCKER_HOST
     # - unset HARBOR_HOST
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
       #- echo  $ADDRESS_HARBOR_DHIA
      # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      
-      - docker build -t $DOCKER_CI_IMAG .
+      - docker build -t $DOCKER_CI_IMAGE .
       - docker-compose up -d 
       - docker ps
       - docker image ls 
-      - docker push $DOCKER_CI_IMAG
+      - docker push $DOCKER_CI_IMAGE
   
 
 trivy_scan:
