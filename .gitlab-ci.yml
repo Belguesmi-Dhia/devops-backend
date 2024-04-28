@@ -26,7 +26,7 @@ variables:
 
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
-  DOCKER_CI_IMAGE:  dhiabelguesmi/village4
+  DOCKER_CI_IMAG:  dhiabelguesmi/village4
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
