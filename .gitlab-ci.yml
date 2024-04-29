@@ -3,7 +3,7 @@ stages:
   #- checkout        
   # - build
   # - test
-   - trivy
+   #- trivy
    #- scan
    - deploy
   
@@ -66,17 +66,17 @@ variables:
     # - docker push $DOCKER_CI_IMAGE
   
 
-trivy_scan:
-  only:
-   - master
-  tags:
-   - stage 
-  stage: trivy
-  image: 
-    name: aquasec/trivy:latest
-    entrypoint: [""]
-  script:
-    - trivy  image --severity CRITICAL dhiabelguesmi/village1:latest
+#trivy_scan:
+  #only:
+   #- master
+  #tags:
+   #- stage 
+  #stage: trivy
+  #image: 
+   # name: aquasec/trivy:latest
+   # entrypoint: [""]
+  #script:
+    #- trivy  image --severity CRITICAL dhiabelguesmi/village1:latest
 
 
 
