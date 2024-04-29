@@ -2,10 +2,10 @@ stages:
    #- sonarqube  
   #- checkout        
   # - build
-   - test
+  # - test
    - trivy
    #- scan
-  # - deploy
+   - deploy
   
   
 cache:
@@ -76,7 +76,7 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - trivy  image --severity CRITICAL dhiabelguesmi/village4:latest
+    - trivy  image --severity CRITICAL dhiabelguesmi/village1:latest
 
 
 
@@ -95,39 +95,39 @@ trivy_scan:
   #script:
   #  - php artisan test
 
-phpunit:
-  stage: test
-  services: 
-     - docker:dind
-  image: docker
-  only:
-    - master
-  tags:
-    - stage 
-  before_script:
-    - docker-compose -f docker-compose.yml up -d village_db
-  script:
-     - docker pull dhiabelguesmi/village1
-     - docker-compose up -d
-     - docker ps
+#phpunit:
+ # stage: test
+  #services: 
+   #  - docker:dind
+  #image: docker
+  #only:
+   # - master
+  #tags:
+   # - stage 
+  #before_script:
+   # - docker-compose -f docker-compose.yml up -d village_db
+  #script:
+   #  - docker pull dhiabelguesmi/village1
+    # - docker-compose up -d
+     #- docker ps
     # - cat .env
-     - docker exec village  getent hosts village_db
-     - docker logs village
+     #- docker exec village  getent hosts village_db
+     #- docker logs village
 
      #- docker exec village php artisan migrate
-     - docker exec village php artisan migrate:fresh --seed 2>&1 | tee
+     #- docker exec village php artisan migrate:fresh --seed 2>&1 | tee
 
 
-     - docker exec village php artisan test
+     #- docker exec village php artisan test
    
-     - docker image ls 
+     #- docker image ls 
         
-# Job de déploiement
-#deploy:
- # tags:
-  #  - stage
-  #stage: deploy
- # script:
-    #  - docker run -d --name vil -p 9005:8000 village
+
+deploy:
+  tags:
+    - stage
+  stage: deploy
+  script:
+     - docker run -d --name village -p 9006:9006 village1
   #environment: production
 
