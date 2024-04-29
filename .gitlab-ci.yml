@@ -105,7 +105,9 @@ phpunit:
   script:
    
     - composer install --prefer-dist --no-ansi --no-interaction --no-progress
-    - cp .env .env
+    - cat .env
+    - cp -n .env .env
+
     - php artisan key:generate
     - php artisan migrate:refresh --seed
     - ./vendor/phpunit/phpunit/phpunit -v --coverage-text --colors=never --stderr
