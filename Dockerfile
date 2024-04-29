@@ -1,10 +1,5 @@
 FROM php:8.2-apache
 
-ENV APACHE_RUN_DIR=/var/run/apache2 \
-    APACHE_RUN_USER=www-data \
-    APACHE_RUN_GROUP=www-data \
-    APACHE_PID_FILE=/var/run/apache2/apache2.pid \
-    APACHE_LOG_DIR=/var/log/apache2
 
 WORKDIR /var/www/html
 # Mod Rewrite
