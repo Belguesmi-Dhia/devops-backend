@@ -3,7 +3,7 @@
         'name' => 'laravel/laravel',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '5229feb1189e18912e947c4165124274d2e7d326',
+        'reference' => 'b5ce7633377a8025593a29ddef6893d4e3c47c10',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -120,12 +120,6 @@
             'install_path' => __DIR__ . '/../egulias/email-validator',
             'aliases' => array(),
             'dev_requirement' => false,
-        ),
-        'facebook/webdriver' => array(
-            'dev_requirement' => true,
-            'replaced' => array(
-                0 => '*',
-            ),
         ),
         'fakerphp/faker' => array(
             'pretty_version' => 'v1.23.1',
@@ -538,15 +532,6 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
-        'laravel/dusk' => array(
-            'pretty_version' => 'v8.2.0',
-            'version' => '8.2.0.0',
-            'reference' => '773a12dfbd3f84174b0f26fbc2807a414a379a66',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../laravel/dusk',
-            'aliases' => array(),
-            'dev_requirement' => true,
-        ),
         'laravel/framework' => array(
             'pretty_version' => 'v10.48.9',
             'version' => '10.48.9.0',
@@ -559,7 +544,7 @@
         'laravel/laravel' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '5229feb1189e18912e947c4165124274d2e7d326',
+            'reference' => 'b5ce7633377a8025593a29ddef6893d4e3c47c10',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -840,15 +825,6 @@
             'install_path' => __DIR__ . '/../phenx/php-svg-lib',
             'aliases' => array(),
             'dev_requirement' => false,
-        ),
-        'php-webdriver/webdriver' => array(
-            'pretty_version' => '1.15.1',
-            'version' => '1.15.1.0',
-            'reference' => 'cd52d9342c5aa738c2e75a67e47a1b6df97154e8',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../php-webdriver/webdriver',
-            'aliases' => array(),
-            'dev_requirement' => true,
         ),
         'phpoption/phpoption' => array(
             'pretty_version' => '1.9.2',
