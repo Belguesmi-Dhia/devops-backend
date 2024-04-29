@@ -1,7 +1,7 @@
 stages:       
    #- sonarqube  
   #- checkout        
-   - build
+  # - build
    - test
    - trivy
    #- scan
@@ -42,27 +42,27 @@ variables:
   DOCKER_TLS_CERTDIR: ""
 
 
-build:
-   stage: build
-   services: 
-      - docker:dind
-   image: docker
-   only:
-      - master
-   tags:
-      - stage  
-   before_script:
-     - docker-compose -f docker-compose.yml up -d village_db
-   script:
+#build:
+  # stage: build
+   #services: 
+    #  - docker:dind
+   #image: docker
+   #only:
+    #  - master
+   #tags:
+    #  - stage  
+   #before_script:
+    # - docker-compose -f docker-compose.yml up -d village_db
+   #script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+     #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
       #- echo  $ADDRESS_HARBOR_DHIA
      # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      
-     - docker build -t $DOCKER_CI_IMAGE .
+     #- docker build -t $DOCKER_CI_IMAGE .
      
-     - docker push $DOCKER_CI_IMAGE
+    # - docker push $DOCKER_CI_IMAGE
   
 
 trivy_scan:
@@ -107,7 +107,7 @@ phpunit:
     - docker-compose -f docker-compose.yml up -d village_db
   script:
      - docker pull dhiabelguesmi/village1
-     - docker-compose up  
+     - docker-compose up -d
      - docker ps
     # - cat .env
      - docker exec village  getent hosts village_db
