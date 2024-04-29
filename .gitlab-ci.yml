@@ -106,8 +106,8 @@ phpunit:
   script:
    
      - docker exec village  getent hosts village_db
-      - docker exec village php artisan migrate:fresh --seed
-      - docker exec village php artisan test
+     - docker exec village php artisan migrate:fresh --seed
+     - docker exec village php artisan test
 
         
 # Job de déploiement
