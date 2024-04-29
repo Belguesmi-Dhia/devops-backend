@@ -25,6 +25,8 @@ cache:
 
 variables:
 
+  MYSQL_DATABASE: village_db
+  MYSQL_ROOT_PASSWORD: example
   CI_REGISTRY_USER: "dhiabelguesmi"
   CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  dhiabelguesmi/village4
