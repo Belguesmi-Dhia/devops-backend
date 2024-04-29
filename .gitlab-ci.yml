@@ -43,7 +43,6 @@ variables:
   DOCKER_TLS_CERTDIR: ""
 
 
-  
 build:
    stage: build
    services: 
