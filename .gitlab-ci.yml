@@ -106,7 +106,7 @@ phpunit:
         - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
       
         - php artisan key:generate
-        - phpunit --coverage-text --colors=never
+        - php artisan test
 # Job de déploiement
 #deploy:
  # tags:
