@@ -106,7 +106,7 @@ phpunit:
   script:
     
         - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
-        - service mysql status
+       
         - php artisan key:generate
         - php vendor/bin/phpunit --colors
 # Job de déploiement
