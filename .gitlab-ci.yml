@@ -69,7 +69,6 @@ build:
      - docker exec village php artisan migrate
      - docker exec village php artisan migrate:fresh --seed
      - docker exec village php artisan test
-
    
      - docker image ls 
      - docker push $DOCKER_CI_IMAGE
