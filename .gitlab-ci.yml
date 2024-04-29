@@ -107,7 +107,7 @@ phpunit:
     - docker-compose -f docker-compose.yml up -d village_db
   script:
      - docker pull dhiabelguesmi/village1
-     - docker-compose up -d 
+     - docker-compose up  
      - docker ps
     # - cat .env
      - docker exec village  getent hosts village_db
