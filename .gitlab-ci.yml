@@ -110,7 +110,8 @@ phpunit:
         - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
        
         - php artisan key:generate
-        - php artisan serve
+        - php artisan migrate:fresh --seed
+
         
 # Job de déploiement
 #deploy:
