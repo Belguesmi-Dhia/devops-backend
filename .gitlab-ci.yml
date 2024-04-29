@@ -111,9 +111,10 @@ phpunit:
      - docker ps
     # - cat .env
      - docker exec village  getent hosts village_db
-     - docker stats village
+
      #- docker exec village php artisan migrate
-     - docker exec village php artisan migrate:fresh --seed
+     - docker exec village php artisan migrate:fresh --seed > output.log 2>&1
+
      - docker exec village php artisan test
    
      - docker image ls 
