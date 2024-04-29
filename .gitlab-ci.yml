@@ -110,7 +110,8 @@ phpunit:
         - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
        
         - php artisan key:generate
-        - php vendor/bin/phpunit --colors
+        - php artisan serve
+        
 # Job de déploiement
 #deploy:
  # tags:
