@@ -98,11 +98,14 @@ trivy_scan:
 
 phpunit:
   stage: test
-  image: dhiabelguesmi/village4:latest
+  services: 
+     - docker:dind
+  image: docker
+  only:
+    - master
   tags:
-    - stage 
-  services:
-    - mysql:5.7
+      - stage 
+ 
   script:
    
      - docker exec village  getent hosts village_db
