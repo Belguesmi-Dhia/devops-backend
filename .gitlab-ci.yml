@@ -44,27 +44,31 @@ variables:
 
 
   
-#build:
- #  stage: build
-  # services: 
-   #   - docker:dind
-   #image: docker
-   #only:
-    #  - master
-   #tags:
-    #  - stage  
-   #script:
+build:
+   stage: build
+   services: 
+      - docker:dind
+   image: docker
+   only:
+      - master
+   tags:
+      - stage  
+   script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
       #- echo  $ADDRESS_HARBOR_DHIA
      # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      
-      #- docker build -t $DOCKER_CI_IMAGE .
-      #- docker-compose up -d 
-     # - docker ps
-     # - docker image ls 
-    #  - docker push $DOCKER_CI_IMAGE
+     - docker build -t $DOCKER_CI_IMAGE .
+     - docker-compose up -d 
+     - docker exec village  getent hosts village_db
+     - docker exec village php artisan migrate:fresh --seed
+     - docker exec village php artisan test
+
+     - docker ps
+     - docker image ls 
+     - docker push $DOCKER_CI_IMAGE
   
 
 trivy_scan:
