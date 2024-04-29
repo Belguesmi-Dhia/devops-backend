@@ -63,6 +63,7 @@ build:
      - docker build -t $DOCKER_CI_IMAGE .
      - docker-compose up -d 
      - docker exec village  getent hosts village_db
+     - docker exec village php artisan migrate
      - docker exec village php artisan migrate:fresh --seed
      - docker exec village php artisan test
 
