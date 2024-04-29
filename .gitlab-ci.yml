@@ -129,7 +129,7 @@ deploy:
   services: 
       - docker:dind
   image: docker
-  script:
+  before_script:
    - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )' 
    - eval $(ssh-agent -s)
    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
@@ -137,7 +137,12 @@ deploy:
    - chmod 700 ~/.ssh
    - ssh-keyscan $VM_IPADDRESS >> ~/.ssh/known_hosts
    - chmod 644 ~/.ssh/known_hosts
- 
+  script:
+    #- docker build --pull -t $CI_REGISTRY_IMAGE:staging .
+    #- docker push $CI_REGISTRY_IMAGE:staging
+    # your own server details here
+    - ssh $SSH_USER@$VM_IPADDRESS "hostname < deploy.sh
+
    
   only:
    - master
