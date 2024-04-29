@@ -103,11 +103,13 @@ phpunit:
   services:
     - mysql:5.7
   script:
-    
-        - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
-       
-        - php artisan key:generate
-        - php artisan migrate:fresh --seed
+    - yarn install --pure-lockfile
+    - composer install --prefer-dist --no-ansi --no-interaction --no-progress
+    - cp .env.example .env
+    - php artisan key:generate
+    - php artisan migrate:refresh --seed
+    - ./vendor/phpunit/phpunit/phpunit -v --coverage-text --colors=never --stderr
+
 
         
 # Job de déploiement
