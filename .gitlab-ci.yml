@@ -94,11 +94,16 @@ phpunit:
      - docker ps
     # - cat .env
      - docker exec village  getent hosts village_db
-     - docker exec village php artisan migrate
-     - docker exec village php artisan migrate:fresh --seed
+     - docker logs village
+
+     #- docker exec village php artisan migrate
+     - docker exec village php artisan migrate:fresh --seed 2>&1 | tee
+
+
      - docker exec village php artisan test
+   
      - docker image ls 
-        
+
 deploy:
   tags:
     - stage
