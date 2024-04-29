@@ -141,7 +141,8 @@ deploy:
     #- docker build --pull -t $CI_REGISTRY_IMAGE:staging .
     #- docker push $CI_REGISTRY_IMAGE:staging
     # your own server details here
-    - ssh $SSH_USER@$VM_IPADDRESS "hostname < deploy.sh
+    - ssh $SSH_USER@$VM_IPADDRESS 'bash -s' < deploy.sh
+
 
    
   only:
