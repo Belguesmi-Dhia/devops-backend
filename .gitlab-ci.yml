@@ -101,6 +101,8 @@ phpunit:
   image: dhiabelguesmi/village4:latest
   tags:
     - stage 
+  services:
+    - mysql:5.7
   script:
     
         - composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
