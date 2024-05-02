@@ -114,7 +114,7 @@ deploy:
   services: 
       - docker:dind
   image: docker
-  script:
+  before_script:
    - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )' 
    - eval $(ssh-agent -s)
    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
@@ -123,5 +123,9 @@ deploy:
    - ssh-keyscan $VM_IPADDRESS >> ~/.ssh/known_hosts
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
+  script:
+    - ssh $SSH_USER@$VM_IPADDRESS "cd $WORK_DIR && git checkout $MAIN_BRANCH && git pull && exit"
+  after_script:
+    - rm -rf ~/.ssh
   only:
    - master
