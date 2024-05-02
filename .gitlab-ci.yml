@@ -122,6 +122,6 @@ deploy:
    - chmod 700 ~/.ssh
    - ssh-keyscan $VM_IPADDRESS >> ~/.ssh/known_hosts
    - chmod 644 ~/.ssh/known_hosts
- 
+   - ls ~/.ssh/known_hosts
   only:
    - master
