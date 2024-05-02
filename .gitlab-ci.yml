@@ -50,7 +50,7 @@ build:
       - master
    tags:
       - stage  
-   #before_script:
+   before_script:
     # - docker-compose -f docker-compose.yml up -d village_db
    script:
       #- unset DOCKER_HOST
@@ -58,11 +58,11 @@ build:
      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
       #- echo  $ADDRESS_HARBOR_DHIA
      # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
-     - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA 
-     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-     - docker tag $IMAGE_ID/dhiabelguesmi/$IMAGE_NAME:latest
-     - docker push dhiabelguesmi/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - docker push dhiabelguesmi/$DOCKER_CI_IMAGE:$latest
+     - docker build -t $DOCKER_CI_IMAGE .
+     
+     - docker push $DOCKER_CI_IMAGE
+  
+
   
   
 
