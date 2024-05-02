@@ -61,9 +61,9 @@ build:
      # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA 
      - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-     - docker tag $IMAGE_ID/$IMAGE_NAME:latest
-     - docker push $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - docker push $DOCKER_CI_IMAGE:$latest
+     - docker tag $IMAGE_ID/dhiabelguesmi/$IMAGE_NAME:latest
+     - docker push dhiabelguesmi/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - docker push dhiabelguesmi/$DOCKER_CI_IMAGE:$latest
   
   
 
