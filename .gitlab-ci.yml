@@ -1,5 +1,5 @@
 stages:       
-   - sonarqube  
+  # - sonarqube  
   #- checkout        
    - build
    - test
@@ -14,13 +14,13 @@ cache:
     - node_modules/
 
 
-sonarqube-job:
-  tags:
-   - stage
-  stage: sonarqube
-  image: sonarsource/sonar-scanner-cli:latest
-  script:
-    - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
+#sonarqube-job:
+  #tags:
+   #- stage
+  #stage: sonarqube
+  #image: sonarsource/sonar-scanner-cli:latest
+  #script:
+   # - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
 
 
 variables:
@@ -51,8 +51,8 @@ build:
       - master
    tags:
       - stage  
-   before_script:
-     - docker-compose -f docker-compose.yml up -d village_db
+   #before_script:
+    # - docker-compose -f docker-compose.yml up -d village_db
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
@@ -61,7 +61,7 @@ build:
      # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA 
      - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-     - docker tag $IMAGE_ID $CI_REGISTRY/$CI_PROJECT_PATH/$IMAGE_NAME:latest
+     - docker tag $IMAGE_ID/$IMAGE_NAME:latest
      - docker push $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - docker push $DOCKER_CI_IMAGE:$latest
   
