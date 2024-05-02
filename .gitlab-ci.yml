@@ -125,7 +125,6 @@ deploy:
    - ls ~/.ssh/known_hosts
   script:
     - ssh $SSH_USER@$VM_IPADDRESS "cd $WORK_DIR && git checkout $MAIN_BRANCH && git pull && exit"
-  after_script:
-    - rm -rf ~/.ssh
+ 
   only:
    - master
