@@ -79,6 +79,7 @@ trivy_scan:
     - trivy  image --severity CRITICAL dhiabelguesmi/village1:latest
 
 
+
 phpunit:
   stage: test
   services: 
