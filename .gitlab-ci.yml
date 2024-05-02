@@ -22,7 +22,6 @@ cache:
   #script:
    # - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
 
-
 variables:
 
   MYSQL_ROOT_PASSWORD: example
