@@ -60,7 +60,7 @@ build:
      - echo  $ADDRESS_HARBOR_DHIA
    
      - echo "$REGISTRY_PASS" 
-     - docker login -u $REGISTRY_USER --password-stdin $ADDRESS_HARBOR_DHIA
+     - docker login -u admin -p Harbor12345 https://148.113.13.10:8080
 
 
      - docker build -t $DOCKER_CI_IMAGE .
