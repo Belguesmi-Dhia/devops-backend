@@ -57,7 +57,9 @@ build:
       #- unset HARBOR_HOST
      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      - echo  $ADDRESS_HARBOR_DHIA
-     - echo $REGISTRY_PASS | docker login -u $REGISTRY_USER --password-stdin $ADDRESS_HARBOR_DHIA
+     - echo $REGISTRY_PASS | 
+     - docker login -u $REGISTRY_USER  $ADDRESS_HARBOR_DHIA
+     - $REGISTRY_PASS | 
 
      - docker build -t $DOCKER_CI_IMAGE .
      
