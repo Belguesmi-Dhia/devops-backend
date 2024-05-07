@@ -58,8 +58,8 @@ build:
      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      - echo  $ADDRESS_HARBOR_DHIA
    
-     - docker login -u $REGISTRY_USER  $ADDRESS_HARBOR_DHIA
-     - $REGISTRY_PASS | 
+     - docker login -u $REGISTRY_USER -p $REGISTRY_PASS   $ADDRESS_HARBOR_DHIA
+     
 
      - docker build -t $DOCKER_CI_IMAGE .
      
