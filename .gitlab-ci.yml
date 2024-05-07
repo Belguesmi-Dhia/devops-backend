@@ -60,9 +60,8 @@ build:
      - echo  $ADDRESS_HARBOR_DHIA
    
      - echo $REGISTRY_PASS 
-     - docker login -u $REGISTRY_USER --password-stdin $ADDRESS_HARBOR_DHIA
+     - docker login -u $REGISTRY_USER -p "$REGISTRY_PASS" $ADDRESS_HARBOR_DHIA
 
-     
 
      - docker build -t $DOCKER_CI_IMAGE .
      
