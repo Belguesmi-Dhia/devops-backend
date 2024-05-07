@@ -31,9 +31,9 @@ variables:
   DB_HOST: village_db
   DB_CONNECTION: mysql
 
-  CI_REGISTRY_USER: "dhiabelguesmi"
-  CI_REGISTRY_PASSWORD: "Kara23dhia+" 
-  DOCKER_CI_IMAGE:  dhiabelguesmi/village1
+  #CI_REGISTRY_USER: "dhiabelguesmi"
+  #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
+  DOCKER_CI_IMAGE:  village1
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
   DOCKER_HOST: tcp://docker:2375
@@ -55,9 +55,9 @@ build:
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-      #- echo  $ADDRESS_HARBOR_DHIA
-     # - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
+     #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
+     - echo  $ADDRESS_HARBOR_DHIA
+     - docker login -u $REGISTRY_USER -p $REGISTRY_PASS    $ADDRESS_HARBOR_DHIA
      - docker build -t $DOCKER_CI_IMAGE .
      
      - docker push $DOCKER_CI_IMAGE
