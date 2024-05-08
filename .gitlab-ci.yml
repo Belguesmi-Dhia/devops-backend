@@ -60,11 +60,11 @@ build:
      - echo  $ADDRESS_HARBOR_DHIA
    
      - echo "$REGISTRY_PASS" 
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin $ADDRESS_HARBOR_DHIA
+     - echo "$REGISTRY_PASS" | podman login --tls-verify false -u $REGISTRY_USER --password-stdin $ADDRESS_HARBOR_DHIA
 
-     - docker build -t $DOCKER_CI_IMAGE .
+     - podman build -t $DOCKER_CI_IMAGE .
      
-     - docker push $DOCKER_CI_IMAGE
+     - podman push $DOCKER_CI_IMAGE
   
 
   
