@@ -67,7 +67,6 @@ build:
    
      - echo "$REGISTRY_PASS" 
      - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin stage.webify.pro
-
      - docker build -t $DOCKER_CI_IMAGE .
      
      - docker push $DOCKER_CI_IMAGE
