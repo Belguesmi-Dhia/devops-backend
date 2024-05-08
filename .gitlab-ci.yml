@@ -58,7 +58,7 @@ build:
       #- unset HARBOR_HOST
      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
      - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null|openssl x509 -outform PEM >mycertfile.pem
-     - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.pem
+     
      - cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
      - apk update && apk upgrade --available && update-ca-certificates
      - cat /etc/ssl/certs/mycertfile.pem
