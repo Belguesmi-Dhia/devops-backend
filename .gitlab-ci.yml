@@ -110,11 +110,11 @@ build:
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443 
      - docker push $DOCKER_CI_IMAGE
   
-artifacts:
-  paths:
-    - registry.crt
-    - registry.key
-    
+#artifacts:
+  #paths:
+    #- registry.crt
+    #- registry.key
+
 trivy_scan:
   only:
    - master
