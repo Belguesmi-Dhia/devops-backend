@@ -57,6 +57,7 @@ build:
      - export DOCKER_HOST=tcp://docker:2375 
     # - docker-compose -f docker-compose.yml up -d village_db
    script:
+     - unset DOCKER_TLS_VERIFY
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
