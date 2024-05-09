@@ -49,6 +49,9 @@ variables:
 regenerate_cert:
   stage: regenerate_cert
   script:
+    - sudo apt update
+    - sudo apt install openssl
+
      # Générer une nouvelle clé privée et une nouvelle demande de certificat
     - openssl req -new -newkey rsa:2048 -nodes -keyout stage.key -out stage.csr -config openssl.cnf
 
