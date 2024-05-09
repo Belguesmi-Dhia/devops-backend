@@ -1,5 +1,5 @@
 stages: 
-   - regenerate_cert
+ 
    - docker_login     
   # - sonarqube  
   #- checkout        
@@ -46,23 +46,7 @@ variables:
 
 
 
-regenerate_cert:
-  stage: regenerate_cert
-  script:
-    - sudo apt update
-    - sudo apt install openssl
 
-     # Générer une nouvelle clé privée et une nouvelle demande de certificat
-    - openssl req -new -newkey rsa:2048 -nodes -keyout stage.key -out stage.csr -config openssl.cnf
-
-    # Auto-signer le certificat avec la clé privée et générer un certificat auto-signé valide pendant 365 jours
-    - openssl x509 -req -days 365 -in stage.csr -signkey stage.key -out stage.crt
-
-    # Vérifier les informations du certificat nouvellement généré
-    - openssl x509 -in stage.crt -text -noout
-
-    # Nettoyer les fichiers temporaires (la clé privée non cryptée et la demande de certificat)
-    - rm stage.csr
 
 docker_login:
   stage: docker_login
