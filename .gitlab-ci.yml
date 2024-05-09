@@ -53,8 +53,15 @@ build:
    tags:
       - stage  
    before_script:
-     - docker-compose -f docker-compose.yml up -d village_db
-     
+    - docker-compose -f docker-compose.yml up -d village_db
+      # Determine Docker's certificate directory and copy the certificate
+    - DOCKER_CERT_DIR="/etc/docker/certs.d/"
+    - REGISTRY_HOST="stage.webify.pro"
+    - mkdir -p "${DOCKER_CERT_DIR}${REGISTRY_HOST}"
+    - cp mycertfile.pem "${DOCKER_CERT_DIR}${REGISTRY_HOST}/ca.crt"
+
+    # Update system certificates
+    - update-ca-certificates
 
    script:
       #- unset DOCKER_HOST
@@ -66,8 +73,8 @@ build:
     # - apk update && apk upgrade --available && update-ca-certificates
      #- cat /etc/ssl/certs/mycertfile.pem
      - openssl s_client -showcerts -connect stage.webify.pro:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
-     - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
-     - update-ca-certificates
+     #- cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
+    # - update-ca-certificates
      - cat mycertfile.pem
      
      
