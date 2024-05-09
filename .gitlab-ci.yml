@@ -75,11 +75,46 @@ build:
      - echo  $ADDRESS_HARBOR_DHIA
      - echo "$REGISTRY_PASS" 
      - export DOCKER_TLS_CERTDIR="/etc/ssl/certs"
+
+     - openssl genrsa -out registry.key 2048
+     - openssl req -new -key registry.key -out registry.csr -subj "/CN=148.113.13.10" -config <(cat <<-EOF
+      [req]
+      req_extensions = v3_req
+      distinguished_name = req_distinguished_name
+      prompt = no
+
+      [req_distinguished_name]
+      CN = 148.113.13.10
+
+      [v3_req]
+      subjectAltName = @alt_names
+
+      [alt_names]
+      IP.1 = 148.113.13.10
+      DNS.1 = mondomaine.com
+      EOF
+      )
+     - openssl x509 -req -in registry.csr -CA /path/to/your/ca.crt -CAkey /path/to/your/ca.key -CAcreateserial -out registry.crt -days 365 -extensions v3_req -extfile <(cat <<-EOF
+      [v3_req]
+      subjectAltName = @alt_names
+
+      [alt_names]
+      IP.1 = 148.113.13.10
+      DNS.1 = mondomaine.com
+      EOF
+      )
+     - openssl x509 -in registry.crt -text -noout
+
+
+
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443 
      - docker push $DOCKER_CI_IMAGE
   
-  
-
+artifacts:
+  paths:
+    - registry.crt
+    - registry.key
+    
 trivy_scan:
   only:
    - master
