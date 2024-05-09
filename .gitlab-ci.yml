@@ -54,6 +54,7 @@ build:
       - stage  
    before_script:
      - export DOCKER_TLS_VERIFY=0 
+     - export DOCKER_HOST=tcp://docker:2375 
      - docker-compose -f docker-compose.yml up -d village_db
    script:
       #- unset DOCKER_HOST
