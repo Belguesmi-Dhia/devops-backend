@@ -54,9 +54,7 @@ build:
       - stage  
    before_script:
      - docker-compose -f docker-compose.yml up -d village_db
-     - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
-     - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
-     - update-ca-certificates
+     
 
    script:
       #- unset DOCKER_HOST
@@ -67,8 +65,11 @@ build:
      #- cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
     # - apk update && apk upgrade --available && update-ca-certificates
      #- cat /etc/ssl/certs/mycertfile.pem
+     - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
+     - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
+     - update-ca-certificates
+
      - echo  $ADDRESS_HARBOR_DHIA
-   
      - echo "$REGISTRY_PASS" 
      - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker build -t $DOCKER_CI_IMAGE .
