@@ -56,9 +56,9 @@ build:
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
     - mkdir -p /usr/local/share/ca-certificates/extra
-    - cp ~/certs/stage.crt /usr/local/share/ca-certificates/extra/
+    - cp /home/stage/certs/stage.crt /usr/local/share/ca-certificates/extra/
     - update-ca-certificates /usr/local/share/ca-certificates/extra/stage.crt
-    - cat 
+    - cat stage.crt
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
