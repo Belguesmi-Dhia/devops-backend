@@ -53,11 +53,12 @@ build:
    tags:
       - stage  
    before_script:
-     - export DOCKER_TLS_VERIFY=0 
-     - export DOCKER_HOST=tcp://docker:2375 
-    # - docker-compose -f docker-compose.yml up -d village_db
+     - docker-compose -f docker-compose.yml up -d village_db
+     - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
+     - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
+     - update-ca-certificates
+
    script:
-     - unset DOCKER_TLS_VERIFY
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
      #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
