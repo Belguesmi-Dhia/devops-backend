@@ -1,4 +1,6 @@
-stages:       
+stages: 
+   - regenerate_cert
+   - docker_login     
   # - sonarqube  
   #- checkout        
    - build
@@ -41,6 +43,29 @@ variables:
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
   DOCKER_TLS_CERTDIR: ""
 
+
+
+
+regenerate_cert:
+  stage: regenerate_cert
+  script:
+     # Générer une nouvelle clé privée et une nouvelle demande de certificat
+    - openssl req -new -newkey rsa:2048 -nodes -keyout stage.key -out stage.csr -config openssl.cnf
+
+    # Auto-signer le certificat avec la clé privée et générer un certificat auto-signé valide pendant 365 jours
+    - openssl x509 -req -days 365 -in stage.csr -signkey stage.key -out stage.crt
+
+    # Vérifier les informations du certificat nouvellement généré
+    - openssl x509 -in stage.crt -text -noout
+
+    # Nettoyer les fichiers temporaires (la clé privée non cryptée et la demande de certificat)
+    - rm stage.csr
+
+docker_login:
+  stage: docker_login
+  script:
+    - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443
+    # Ajoutez d'autres commandes Docker si nécessaire
 
 
 build:
