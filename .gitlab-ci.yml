@@ -65,14 +65,14 @@ build:
      #- cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
     # - apk update && apk upgrade --available && update-ca-certificates
      #- cat /etc/ssl/certs/mycertfile.pem
-     - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
+     - openssl s_client -showcerts -connect stage.webify.pro:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
      - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
      - update-ca-certificates
      - cat mycertfile.pem
      
      - echo  $ADDRESS_HARBOR_DHIA
      - echo "$REGISTRY_PASS" 
-     - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin  148.113.13.10:443
+     - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin  stage.webify.pro
      - docker build -t $DOCKER_CI_IMAGE .
      - docker push $DOCKER_CI_IMAGE
   
