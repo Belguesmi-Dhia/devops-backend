@@ -55,10 +55,7 @@ build:
       - stage  
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
-    - mkdir -p /usr/local/share/ca-certificates/extra
-    - cp /home/stage/certs/stage.crt /usr/local/share/ca-certificates/extra/
-    - update-ca-certificates /usr/local/share/ca-certificates/extra/stage.crt
-    - cat stage.crt
+
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
@@ -69,10 +66,10 @@ build:
     # - apk update && apk upgrade --available && update-ca-certificates
      #- cat /etc/ssl/certs/mycertfile.pem
 
-     #- openssl s_client -showcerts -connect stage.webify.pro:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
-     #- cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
-     #- update-ca-certificates
-     #- cat mycertfile.pem
+     - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
+     - cp mycertfile.pem /usr/local/share/ca-certificates/mycertfile.crt
+     - update-ca-certificates
+     - cat cat /etc/ssl/certs/mycertfile.pem
      - openssl s_client -connect 148.113.13.10:443
      - echo  $ADDRESS_HARBOR_DHIA
      - echo "$REGISTRY_PASS" 
