@@ -1,6 +1,5 @@
 stages: 
- 
-   - docker_login     
+   
   # - sonarqube  
   #- checkout        
    - build
@@ -43,16 +42,6 @@ variables:
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
   DOCKER_TLS_CERTDIR: ""
 
-
-
-
-
-
-docker_login:
-  stage: docker_login
-  script:
-    - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443
-    # Ajoutez d'autres commandes Docker si nécessaire
 
 
 build:
