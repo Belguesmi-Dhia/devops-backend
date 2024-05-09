@@ -70,8 +70,6 @@ build:
      #- cat mycertfile.pem
      - ls /etc/ssl/certs
      - openssl s_client -connect 148.113.13.10:443
-     - sudo curl -v https://148.113.13.10:443
-
      - echo  $ADDRESS_HARBOR_DHIA
      - echo "$REGISTRY_PASS" 
      - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin  148.113.13.10:443
