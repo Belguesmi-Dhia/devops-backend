@@ -68,7 +68,7 @@ build:
 
      - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
      - cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
-     - sudo cp mycertfile.pem /usr/local/share/ca-certificates/
+     - cp mycertfile.pem /usr/local/share/ca-certificates/
      - sudo update-ca-certificates
      - cat /etc/ssl/certs/mycertfile.pem
      - openssl s_client -connect 148.113.13.10:443
