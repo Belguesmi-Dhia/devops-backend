@@ -54,13 +54,6 @@ build:
       - stage  
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
-      # Determine Docker's certificate directory and copy the certificate
-    - DOCKER_CERT_DIR="/etc/docker/certs.d/"
-    - REGISTRY_HOST="stage.webify.pro"
-    - mkdir -p "${DOCKER_CERT_DIR}${REGISTRY_HOST}"
-    - cp mycertfile.pem "${DOCKER_CERT_DIR}${REGISTRY_HOST}/ca.crt"
-
-    # Update system certificates
     - update-ca-certificates
 
    script:
