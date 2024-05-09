@@ -72,7 +72,7 @@ build:
      
      - echo  $ADDRESS_HARBOR_DHIA
      - echo "$REGISTRY_PASS" 
-     - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin  148.113.13.10:443
+     - echo "$REGISTRY_PASS" | docker login  -u $REGISTRY_USER --password-stdin  stage.webify.pro:443
      - docker build -t $DOCKER_CI_IMAGE .
      - docker push $DOCKER_CI_IMAGE
   
