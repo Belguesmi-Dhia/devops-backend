@@ -87,6 +87,7 @@ build:
       [alt_names]
       DNS.1=148.113.13.10
       DNS.2=stage.webify.pro' > v3.ext
+      
      - chmod 600 v3.ext
      - cat v3.ext   
      - ls
