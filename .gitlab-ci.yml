@@ -100,7 +100,7 @@ build:
      - cp 148.113.13.10.key /etc/ssl/certs/148.113.13.10.key
      - echo "$REGISTRY_PASS" 
      - openssl x509 -in 148.113.13.10.crt -text -noout
-     -  sudo service docker restart
+     -  service docker restart
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
   
