@@ -77,6 +77,7 @@ build:
      - echo  $ADDRESS_HARBOR_DHIA
      - echo "$REGISTRY_PASS" 
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
+     - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
 
      - docker push $DOCKER_CI_IMAGE
   
