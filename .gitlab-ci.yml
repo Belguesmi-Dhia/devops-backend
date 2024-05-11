@@ -89,6 +89,7 @@ build:
       DNS.2=stage.webify.pro' > v3.ext
      - chmod 600 v3.ext
      - cat v3.ext   
+     - ls
      - openssl req -new -key dhia.key -subj "/CN=148.113.13.10" -config <(cat /etc/ssl/openssl.cnf <(printf "[SAN]\nsubjectAltName=IP:148.113.13.10")) -out 148.113.13.10.csr
      - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
      - sudo service docker restart
