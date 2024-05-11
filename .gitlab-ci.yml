@@ -92,7 +92,12 @@ build:
      - openssl req -new -key dhia.key -subj "/CN=148.113.13.10" -config <(cat /etc/ssl/openssl.cnf <(printf "[SAN]\nsubjectAltName=IP:148.113.13.10")) -out 148.113.13.10.csr
      - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
      #- sudo service docker restart
-
+     - openssl x509 -inform PEM -in 148.113.13.10.crt -out 148.113.13.10.cert
+     -  apk update && apk upgrade --available && update-ca-certificates
+     - cp dhia.crt /etc/ssl/certs/dhia.crt
+     - cp dhia.key /etc/ssl/certs/dhia.key
+     - cp 148.113.13.10.crt /etc/ssl/certs/d148.113.13.10.crt
+     - cp 148.113.13.10.key /etc/ssl/certs/d148.113.13.10.key
      - echo "$REGISTRY_PASS" 
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
