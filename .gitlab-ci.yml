@@ -73,9 +73,22 @@ build:
      - cat /etc/ssl/certs/mycertfile.pem
      - openssl s_client -connect 148.113.13.10:443
      - openssl x509 -in mycertfile.pem -text -noout
-     - openssl genrsa -out dhia.key 4096
-     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt
 
+     - openssl genrsa -out dhia.key 4096
+     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt  
+     - openssl genrsa -out 148.113.13.10.key 4096
+     - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
+     -  cat > v3.ext <<-EOF && chmod 600 v3.ext
+      authorityKeyIdentifier=keyid,issuer
+      basicConstraints=CA:FALSE
+      keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+      extendedKeyUsage = serverAuth
+      subjectAltName = @alt_names
+
+      [alt_names]
+      DNS.1=148.113.13.10
+      DNS.2=stage.webify.pro
+      EOF
      - openssl req -new -key dhia.key -subj "/CN=148.113.13.10" -config <(cat /etc/ssl/openssl.cnf <(printf "[SAN]\nsubjectAltName=IP:148.113.13.10")) -out 148.113.13.10.csr
      - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
      - sudo service docker restart
