@@ -96,10 +96,11 @@ build:
      -  apk update && apk upgrade --available && update-ca-certificates
      - cp dhia.crt /etc/ssl/certs/dhia.crt
      - cp dhia.key /etc/ssl/certs/dhia.key
-     - cp 148.113.13.10.crt /etc/ssl/certs/d148.113.13.10.crt
-     - cp 148.113.13.10.key /etc/ssl/certs/d148.113.13.10.key
+     - cp 148.113.13.10.crt /etc/ssl/certs/148.113.13.10.crt
+     - cp 148.113.13.10.key /etc/ssl/certs/148.113.13.10.key
      - echo "$REGISTRY_PASS" 
      - openssl x509 -in 148.113.13.10.crt -text -noout
+    
 
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
