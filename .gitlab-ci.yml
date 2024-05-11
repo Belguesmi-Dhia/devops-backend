@@ -78,15 +78,13 @@ build:
      - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt  
      - openssl genrsa -out 148.113.13.10.key 4096
      - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
-     -  echo 'authorityKeyIdentifier=keyid,issuer
-      basicConstraints=CA:FALSE
-      keyUsage=digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
-      extendedKeyUsage= erverAuth
-      subjectAltName=@alt_names
-
-      [alt_names]
-      DNS.1=148.113.13.10
-      DNS.2=stage.webify.pro' > v3.ext
+     - echo 'authorityKeyIdentifier=keyid,issuer' > v3.ext
+     - echo 'basicConstraints=CA:FALSE' >> v3.ext
+     - echo 'keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment' >> v3.ext
+     - echo 'extendedKeyUsage = serverAuth' >> v3.ext
+     - echo 'subjectAltName = @alt_names' >> v3.ext
+     - echo '[alt_names]' >> v3.ext
+     - echo 'IP.1 = 148.113.13.10' >> v3.ext
       
      - chmod 600 v3.ext
      - cat v3.ext   
