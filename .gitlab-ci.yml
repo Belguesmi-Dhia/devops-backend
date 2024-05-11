@@ -66,13 +66,13 @@ build:
     # - apk update && apk upgrade --available && update-ca-certificates
      #- cat /etc/ssl/certs/mycertfile.pem
 
-     - openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
-     - cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
-     - cp mycertfile.pem /usr/local/share/ca-certificates/
-     - update-ca-certificates
-     - cat /etc/ssl/certs/mycertfile.pem
-     - openssl s_client -connect 148.113.13.10:443
-     - openssl x509 -in mycertfile.pem -text -noout
+     #- openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
+     #- cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
+     #- cp mycertfile.pem /usr/local/share/ca-certificates/
+     #- update-ca-certificates
+     #- cat /etc/ssl/certs/mycertfile.pem
+     #- openssl s_client -connect 148.113.13.10:443
+     #- openssl x509 -in mycertfile.pem -text -noout
 
      - openssl genrsa -out dhia.key 4096
      - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt  
