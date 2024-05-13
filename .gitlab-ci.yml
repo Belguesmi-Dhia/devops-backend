@@ -31,7 +31,7 @@ variables:
   MYSQL_DATABASE: village_db
   DB_HOST: village_db
   DB_CONNECTION: mysql
-
+  DOCKER_TLS_VERIFY: 1
   #CI_REGISTRY_USER: "dhiabelguesmi"
   #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  dhia/village1
