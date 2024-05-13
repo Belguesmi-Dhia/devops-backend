@@ -101,8 +101,8 @@ build:
      - echo "$REGISTRY_PASS" 
      - openssl x509 -in 148.113.13.10.crt -text -noout
      
-     
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
+     - export GODEBUG="x509ignoreCN=0"
+     - echo "$REGISTRY_PASS" | podman login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
   
 
