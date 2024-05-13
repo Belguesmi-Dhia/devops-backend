@@ -99,10 +99,8 @@ build:
      -  update-ca-certificates
      - echo "$REGISTRY_PASS" 
      
-     #- openssl x509 -in 148.113.13.10.crt -text -noout
      - openssl s_client -connect 148.113.13.10:443 | openssl x509 -noout -text
-
-     - export GODEBUG="x509ignoreCN=0"
+     #- export GODEBUG="x509ignoreCN=0"
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
   
