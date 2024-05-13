@@ -55,7 +55,6 @@ build:
       - stage  
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
-    -  echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
 
    script:
       #- unset DOCKER_HOST
