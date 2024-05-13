@@ -97,7 +97,7 @@ build:
      - cp dhia.key /usr/local/share/ca-certificates/
      - cp 148.113.13.10.crt /usr/local/share/ca-certificates/
      - cp 148.113.13.10.key /usr/local/share/ca-certificates/
-     - sudo update-ca-certificates
+     -  update-ca-certificates
      - echo "$REGISTRY_PASS" 
      
      #- openssl x509 -in 148.113.13.10.crt -text -noout
