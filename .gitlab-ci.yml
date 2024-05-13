@@ -102,7 +102,6 @@ build:
      - openssl s_client -connect 148.113.13.10:443 | openssl x509 -noout -text
 
 
-    
      - export GODEBUG="x509ignoreCN=0"
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
