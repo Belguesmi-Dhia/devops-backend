@@ -71,13 +71,6 @@ build:
      #- cat /etc/ssl/certs/mycertfile.pem
      #- openssl s_client -connect 148.113.13.10:443
      #- openssl x509 -in mycertfile.pem -text -noout
-
-     - openssl genrsa -out dhia.key 4096
-     #- openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt
-     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3_ext -config ./v3.ext
-
-     - openssl genrsa -out 148.113.13.10.key 4096
-     - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
      - echo 'authorityKeyIdentifier=keyid,issuer' > v3.ext
      - echo 'basicConstraints=CA:FALSE' >> v3.ext
      - echo 'keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment' >> v3.ext
@@ -90,6 +83,15 @@ build:
      - chmod 600 v3.ext
      - cat v3.ext   
      - ls
+
+     - openssl genrsa -out dhia.key 4096
+     #- openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt
+     - - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3_ext -config ./v3.ext
+
+     - openssl genrsa -out 148.113.13.10.key 4096
+     - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
+    
+    
      - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
      - openssl x509 -inform PEM -in 148.113.13.10.crt -out 148.113.13.10.cert
      -  apk update && apk upgrade --available && update-ca-certificates
