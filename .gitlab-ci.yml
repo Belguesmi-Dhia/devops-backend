@@ -8,7 +8,7 @@ stages:
    #- scan
    - deploy
   
-  
+
 
 cache:
   paths:
@@ -32,7 +32,7 @@ variables:
   MYSQL_DATABASE: village_db
   DB_HOST: village_db
   DB_CONNECTION: mysql
-  DOCKER_TLS_VERIFY: 1
+
   #CI_REGISTRY_USER: "dhiabelguesmi"
   #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  dhia/village1
@@ -86,7 +86,7 @@ build:
      - echo '[alt_names]' >> v3.ext
      - echo 'IP.1 = 148.113.13.10' >> v3.ext
       
-    
+      
       
      - chmod 600 v3.ext
      - cat v3.ext   
@@ -103,9 +103,6 @@ build:
      
      - openssl s_client -connect 148.113.13.10:443 | openssl x509 -noout -text
      #- export GODEBUG="x509ignoreCN=0"
-     - openssl s_client -showcerts -connect 148.113.13.10:443 -servername 148.113.13.10.13 < /dev/null 2>/dev/null | openssl x509 -outform PEM > /etc/gitlab-runner/certs/148.113.13.13.10.crt
-     - echo | openssl s_client -CAfile /etc/gitlab-runner/certs/148.113.13.10.crt -connect 148.113.13.10:443 -servername 148.113.13.10
-
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
   
@@ -169,6 +166,6 @@ deploy:
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
  
- 
+
   only:
    - master
