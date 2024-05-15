@@ -115,6 +115,8 @@ build:
      #- export GODEBUG="x509ignoreCN=0"
      - ls /etc/docker/certs.d/148.113.13.10/
      - docker info
+     - docker restart $(docker ps -q)  # Redémarrez tous les conteneurs Docker actifs
+     - docker ps
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
   
