@@ -119,8 +119,7 @@ build:
      - docker info
      - wget https://148.113.13.10:443 --no-check-certificate
      -  export DOCKER_HOST=tcp://148.113.13.10:443
-     -  export DOCKER_CONFIG=/etc/docker/certs.d/148.113.13.10/
-     - touch /etc/docker/certs.d/148.113.13.10/ca.pem
+     -  export DOCKER_CONFIG=/etc/docker/certs.d/148.113.13.10/v3.ext
      - export DOCKER_TLS_VERIFY=0
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
