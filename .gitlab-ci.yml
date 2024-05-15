@@ -108,7 +108,7 @@ build:
      - cp dhia.crt /usr/local/share/ca-certificates/
      - cp dhia.key /usr/local/share/ca-certificates/
      - cp 148.113.13.10.crt /usr/local/share/ca-certificates/
-     - cp 148.113.13.10.crt /etc/gitlab-runner/certs/148.113.13.10.crt
+     - ls /etc/gitlab-runner/certs/
      - cp 148.113.13.10.key /usr/local/share/ca-certificates/
      -  update-ca-certificates
      - echo "$REGISTRY_PASS" 
