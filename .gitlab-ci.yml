@@ -117,9 +117,6 @@ build:
      #- export GODEBUG="x509ignoreCN=0"
      - ls /etc/docker/certs.d/148.113.13.10/
 
-     - cp /etc/gitlab-runner/certs/148.113.13.10.crt /usr/local/share/ca-certificates/
-     - update-ca-certificates
-
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin  148.113.13.10:443
      - docker push $DOCKER_CI_IMAGE
   
