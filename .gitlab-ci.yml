@@ -121,9 +121,8 @@ build:
      -  export DOCKER_HOST=tcp://148.113.13.10:443
      -  export DOCKER_CONFIG=/etc/docker/certs.d/148.113.13.10/
      - touch /etc/docker/certs.d/148.113.13.10/ca.pem
-     - openssl req -new -x509 -nodes -keyout ca-key.pem -out ca.pem -days 365 \
-       -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" \
-       -addext "subjectAltName = IP:148.113.13.10"
+     - openssl req -new -x509 -nodes -keyout ca-key.pem -out ca.pem -days 365 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -addext "subjectAltName = IP:148.113.13.10"
+
  
      - mv ca-key.pem /etc/docker/certs.d/148.113.13.10/
      - mv ca.pem /etc/docker/certs.d/148.113.13.10/
