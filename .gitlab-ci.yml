@@ -37,7 +37,8 @@ variables:
   DOCKER_CI_IMAGE:  dhia/village1
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
-  DOCKER_HOST: tcp://docker:2375
+
+  #DOCKER_HOST: tcp://docker:2375
    # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
   DOCKER_TLS_CERTDIR: ""
  
@@ -117,6 +118,8 @@ build:
      - ls /etc/docker/certs.d/148.113.13.10/
      - docker info
      - wget https://148.113.13.10:443 --no-check-certificate
+     -  export DOCKER_HOST=tcp://148.113.13.10:443
+
      -  export DOCKER_TLS_VERIFY=0
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443
 
