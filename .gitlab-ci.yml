@@ -72,55 +72,54 @@ build:
      #- cat /etc/ssl/certs/mycertfile.pem
      #- openssl s_client -connect 148.113.13.10:443
      #- openssl x509 -in mycertfile.pem -text -noout
-     - echo 'authorityKeyIdentifier=keyid,issuer' > v3.ext
-     - echo 'basicConstraints=CA:FALSE' >> v3.ext
-     - echo 'keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment' >> v3.ext
-     - echo 'extendedKeyUsage = serverAuth' >> v3.ext
-     - echo 'subjectAltName = @alt_names' >> v3.ext
-     - echo '[alt_names]' >> v3.ext
-     - echo 'IP.1 = 148.113.13.10' >> v3.ext
-      
-      
-      
-     - chmod 600 v3.ext
-     - cat v3.ext   
-     - ls
-     - echo '[req]' > openssl.cnf
-     - echo 'req_extensions = v3_ext' >> openssl.cnf
-     - echo '' >> openssl.cnf
-     - echo '[v3_ext]' >> openssl.cnf
-     - echo 'subjectAltName = IP:148.113.13.10' >> openssl.cnf
-     - cat openssl.cnf
+
+
+     #- echo 'authorityKeyIdentifier=keyid,issuer' > v3.ext
+     #- echo 'basicConstraints=CA:FALSE' >> v3.ext
+     #- echo 'keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment' >> v3.ext
+     #- echo 'extendedKeyUsage = serverAuth' >> v3.ext
+     #- echo 'subjectAltName = @alt_names' >> v3.ext
+     #- echo '[alt_names]' >> v3.ext
+     #- echo 'IP.1 = 148.113.13.10' >> v3.ext
+     #- chmod 600 v3.ext
+     #- cat v3.ext   
+     #- ls
+     #- echo '[req]' > openssl.cnf
+     #- echo 'req_extensions = v3_ext' >> openssl.cnf
+     #- echo '' >> openssl.cnf
+     #- echo '[v3_ext]' >> openssl.cnf
+     #- echo 'subjectAltName = IP:148.113.13.10' >> openssl.cnf
+     #- cat openssl.cnf
 
 
 
-     - openssl genrsa -out dhia.key 4096
-     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt
-     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3_ext -config openssl.cnf
-     - openssl genrsa -out 148.113.13.10.key 4096
-     - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
+     #- openssl genrsa -out dhia.key 4096
+     #- openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt
+     #- openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3_ext -config openssl.cnf
+     #- openssl genrsa -out 148.113.13.10.key 4096
+     #- openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
   
-     - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
-     - openssl x509 -inform PEM -in 148.113.13.10.crt -out 148.113.13.10.cert
-     -  apk update && apk upgrade --available && update-ca-certificates
-     - cp dhia.crt /usr/local/share/ca-certificates/
-     - cp dhia.key /usr/local/share/ca-certificates/
-     - cp 148.113.13.10.crt /usr/local/share/ca-certificates/
-     - ls /etc/gitlab-runner/certs/
-     - cp 148.113.13.10.key /usr/local/share/ca-certificates/
-     -  update-ca-certificates
-     - echo "$REGISTRY_PASS" 
+     #- openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
+     #- openssl x509 -inform PEM -in 148.113.13.10.crt -out 148.113.13.10.cert
+     #-  apk update && apk upgrade --available && update-ca-certificates
+     #- cp dhia.crt /usr/local/share/ca-certificates/
+     #- cp dhia.key /usr/local/share/ca-certificates/
+     #- cp 148.113.13.10.crt /usr/local/share/ca-certificates/
+     #- ls /etc/gitlab-runner/certs/
+     #- cp 148.113.13.10.key /usr/local/share/ca-certificates/
+     #-  update-ca-certificates
+     #- echo "$REGISTRY_PASS" 
      
-     - openssl s_client -connect 148.113.13.10:443 | openssl x509 -noout -text
-     - openssl x509 -in dhia.crt -text -noout
+     #- openssl s_client -connect 148.113.13.10:443 | openssl x509 -noout -text
+     #- openssl x509 -in dhia.crt -text -noout
 
-     #- export GODEBUG="x509ignoreCN=0"
-     - ls /etc/docker/certs.d/148.113.13.10/
-     - docker info
-     - wget https://148.113.13.10:443 --no-check-certificate
+     ##- export GODEBUG="x509ignoreCN=0"
+     #- ls /etc/docker/certs.d/148.113.13.10/
+     #- docker info
+     #- wget https://148.113.13.10:443 --no-check-certificate
     
-    # - export DOCKER_TLS_VERIFY=1
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:443
+    # #- export DOCKER_TLS_VERIFY=1
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER --password-stdin 148.113.13.10:8080
      - docker push $DOCKER_CI_IMAGE
   
 
