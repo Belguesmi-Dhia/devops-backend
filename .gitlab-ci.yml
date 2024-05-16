@@ -78,7 +78,7 @@ build:
      - echo 'basicConstraints=CA:FALSE' >> v3.ext
      - echo 'keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment' >> v3.ext
      - echo 'extendedKeyUsage = serverAuth' >> v3.ext
-     - echo 'subjectAltName = @alt_names' >> v3.ext
+     - echo 'subjectAltName = IP:148.113.13.10' >> v3.ext
      - echo '[alt_names]' >> v3.ext
      - echo 'IP.1 = 148.113.13.10' >> v3.ext
      - chmod 600 v3.ext
