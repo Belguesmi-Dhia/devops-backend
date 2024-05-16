@@ -111,7 +111,7 @@ build:
      #- echo "$REGISTRY_PASS" 
      
      - openssl s_client -connect 148.113.13.10:443 | openssl x509 -noout -text
-     - openssl x509 -in dhia.crt -text -noout
+     #- openssl x509 -in dhia.crt -text -noout
 
      ##- export GODEBUG="x509ignoreCN=0"
      - ls /etc/docker/certs.d/148.113.13.10/
