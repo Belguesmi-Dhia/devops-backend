@@ -6,6 +6,7 @@ stages:
    - trivy
    #- scan
    - deploy
+   
 
 
 cache:
