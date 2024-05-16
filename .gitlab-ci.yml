@@ -1,5 +1,4 @@
-stages: 
-   
+stages:    
   # - sonarqube  
   #- checkout        
    - build
@@ -7,6 +6,7 @@ stages:
    - trivy
    #- scan
    - deploy
+
 
 
 cache:
