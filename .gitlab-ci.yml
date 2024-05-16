@@ -84,6 +84,7 @@ build:
      - chmod 600 v3.ext
      - cat v3.ext   
      
+     
      #- echo '[req]' > openssl.cnf
      #- echo 'req_extensions = v3_ext' >> openssl.cnf
      #- echo '' >> openssl.cnf
