@@ -83,13 +83,13 @@ build:
      - echo 'IP.1 = 148.113.13.10' >> v3.ext
      - chmod 600 v3.ext
      - cat v3.ext   
-     - ls
-     - echo '[req]' > openssl.cnf
-     - echo 'req_extensions = v3_ext' >> openssl.cnf
-     - echo '' >> openssl.cnf
-     - echo '[v3_ext]' >> openssl.cnf
-     - echo 'subjectAltName = IP:148.113.13.10' >> openssl.cnf
-     - cat openssl.cnf
+     
+     #- echo '[req]' > openssl.cnf
+     #- echo 'req_extensions = v3_ext' >> openssl.cnf
+     #- echo '' >> openssl.cnf
+     #- echo '[v3_ext]' >> openssl.cnf
+     #- echo 'subjectAltName = IP:148.113.13.10' >> openssl.cnf
+     #- cat openssl.cnf
 
 
 
@@ -99,16 +99,6 @@ build:
      - openssl genrsa -out 148.113.13.10.key 4096
      - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
   
-
-     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3_ext -config <(cat v3.ext)
-
-
-     - cp dhia.crt /usr/local/share/ca-certificates/
-     - cp dhia.key /usr/local/share/ca-certificates/
-     - update-ca-certificates
-
-
-
 
      - openssl x509 -req -sha512 -days 3650 -extfile v3.ext -CA dhia.crt -CAkey dhia.key -CAcreateserial -in 148.113.13.10.csr -out 148.113.13.10.crt
      - openssl x509 -inform PEM -in 148.113.13.10.crt -out 148.113.13.10.cert
