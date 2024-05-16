@@ -100,7 +100,8 @@ build:
      - openssl req -sha512 -new -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key 148.113.13.10.key -out 148.113.13.10.csr
   
 
-     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3_ext -config v3.ext
+     - openssl req -x509 -new -nodes -sha512 -days 3650 -subj "/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=148.113.13.10" -key dhia.key -out dhia.crt -extensions v3.ext -config openssl.cnf
+
      - cp dhia.crt /usr/local/share/ca-certificates/
      - cp dhia.key /usr/local/share/ca-certificates/
      - update-ca-certificates
