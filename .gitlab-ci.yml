@@ -115,6 +115,7 @@ build:
      #- openssl x509 -in dhia.crt -text -noout
      #- export GODEBUG="x509ignoreCN=0"
      - ls /etc/docker/certs.d/148.113.13.10/
+     -  cat /etc/docker/certs.d/148.113.13.10/ca.crt
      - docker info
      - wget https://148.113.13.10:443 --no-check-certificate
     
