@@ -60,12 +60,10 @@ build:
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-     
-    
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      #- docker build -t $DOCKER_CI_IMAGE .
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGEE | awk '{print $3}')
+     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
 
 
     # - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
