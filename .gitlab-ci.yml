@@ -1,5 +1,5 @@
 stages:    
-#   - sonarqube  
+#  - sonarqube  
   #- checkout        
    - build
    - test
@@ -17,13 +17,13 @@ cache:
     - node_modules/
 
 
-sonarqube-job:
-  tags:
-   - stage
-  stage: sonarqube
-  image: sonarsource/sonar-scanner-cli:latest
-  script:
-   - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
+#sonarqube-job:
+ # tags:
+  # - stage
+  #stage: sonarqube
+  #image: sonarsource/sonar-scanner-cli:latest
+  #script:
+   #- sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
 
 variables:
 
