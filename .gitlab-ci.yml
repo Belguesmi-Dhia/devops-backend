@@ -96,9 +96,8 @@ phpunit:
   before_script:
     - docker-compose -f docker-compose.yml up -d village_db
   script:
-     #-  echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
-    
-     #-   docker build -t $DOCKER_CI_IMAGE .
+     -  echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      #-   docker image ls
      - docker-compose up -d
      - docker ps
