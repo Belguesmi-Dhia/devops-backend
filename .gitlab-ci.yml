@@ -78,8 +78,9 @@ build:
 
     
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
-     - docker build -t $DOCKER_CI_IMAGE
-     - docker push $DOCKER_CI_IMAGE
+     - docker build -t $DOCKER_CI_IMAGE .
+     - docker tag $DOCKER_CI_IMAGE 148.113.13.10/dhia/$DOCKER_CI_IMAGE
+     - docker push 148.113.13.10/dhia/$DOCKER_CI_IMAGE
   
 
 trivy_scan:
