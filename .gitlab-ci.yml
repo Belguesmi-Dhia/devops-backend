@@ -1,10 +1,10 @@
 stages:    
-  # - sonarqube  
+   - sonarqube  
   #- checkout        
    - build
    - test
    - trivy
-   #- scan
+   - scan
    - deploy
    
    
@@ -17,13 +17,13 @@ cache:
     - node_modules/
 
 
-#sonarqube-job:
- # tags:
-  # - stage
-  #stage: sonarqube
-  #image: sonarsource/sonar-scanner-cli:latest
-  #script:
-   #- sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
+sonarqube-job:
+  tags:
+   - stage
+  stage: sonarqube
+  image: sonarsource/sonar-scanner-cli:latest
+  script:
+   - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
 
 variables:
 
@@ -60,22 +60,7 @@ build:
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-     #- docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
-     #- openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null|openssl x509 -outform PEM >mycertfile.pem
      
-     #- cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
-    # - apk update && apk upgrade --available && update-ca-certificates
-     #- cat /etc/ssl/certs/mycertfile.pem
-
-     #- openssl s_client -showcerts -connect 148.113.13.10:443 </dev/null 2>/dev/null | openssl x509 -outform PEM > mycertfile.pem
-     #- cp mycertfile.pem /etc/ssl/certs/mycertfile.pem
-     #- cp mycertfile.pem /usr/local/share/ca-certificates/
-     #- update-ca-certificates
-     #- cat /etc/ssl/certs/mycertfile.pem
-     #- openssl s_client -connect 148.113.13.10:443
-     #- openssl x509 -in mycertfile.pem -text -noout
-
-
     
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      - docker build -t $DOCKER_CI_IMAGE .
@@ -111,7 +96,7 @@ phpunit:
   before_script:
     - docker-compose -f docker-compose.yml up -d village_db
   script:
-     - docker pull village1
+     - docker pull stage.webify.pro/dhia/village1
      - docker-compose up -d
      - docker ps
     # - cat .env
