@@ -36,7 +36,7 @@ variables:
 
   #CI_REGISTRY_USER: "dhiabelguesmi"
   #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
-  DOCKER_CI_IMAGE:  dhia/village1
+  DOCKER_CI_IMAGE:  village1
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
 
@@ -79,7 +79,8 @@ build:
     
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      - docker build -t $DOCKER_CI_IMAGE .
-     - docker tag $DOCKER_CI_IMAGE 148.113.13.10/dhia/$DOCKER_CI_IMAGE
+     - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+     - docker image ls
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
   
 
