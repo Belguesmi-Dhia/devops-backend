@@ -69,19 +69,6 @@ build:
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
   
 
-trivy_scan:
-  only:
-   - master
-  tags:
-   - stage 
-  stage: trivy
-  image: 
-    name: aquasec/trivy:latest
-    entrypoint: [""]
-  script:
-    - trivy  image --severity CRITICAL village1:latest
-
-
 
 
 phpunit:
@@ -98,7 +85,7 @@ phpunit:
   script:
      -  echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
      - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     #-   docker image ls
+     -   docker image ls
      - docker-compose up -d
      - docker ps
     # - cat .env
@@ -112,6 +99,21 @@ phpunit:
      - docker exec village php artisan test
    
      - docker image ls 
+
+trivy_scan:
+  only:
+   - master
+  tags:
+   - stage 
+  stage: trivy
+  image: 
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+
+
+
 
 deploy:
   tags:
