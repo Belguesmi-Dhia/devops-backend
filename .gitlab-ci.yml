@@ -67,7 +67,8 @@ build:
 
 
     # - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     - docker tag $IMAGE_ID stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker tag $DOCKER_CI_IMAGE:$IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$IMAGE_ID
+     - docker tag DOCKER_CI_IMAGE:lates stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      - docker image ls
     #  - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
