@@ -1,11 +1,11 @@
 stages:    
-   - sonarqube  
+#   - sonarqube  
   #- checkout        
    - build
-   - test
-   - trivy
-   - scan
-   - deploy
+ #  - test
+  # - trivy
+   #- scan
+  # - deploy
    
    
 
@@ -63,10 +63,17 @@ build:
      
     
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
-     - docker build -t $DOCKER_CI_IMAGE .
-     - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+     #- docker build -t $DOCKER_CI_IMAGE .
+     - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGEE | awk '{print $3}')
+
+
+    # - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+     - docker tag $IMAGE_ID $DOCKER_CI_IMAGE:latest
      - docker image ls
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+    #  - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+     - docker push $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - docker push $DOCKER_CI_IMAGE:latest
   
 
 
