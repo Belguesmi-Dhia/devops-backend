@@ -2,10 +2,10 @@ stages:
 #   - sonarqube  
   #- checkout        
    - build
- #  - test
-  # - trivy
-   #- scan
-  # - deploy
+   - test
+   - trivy
+   - scan
+   - deploy
    
    
 
