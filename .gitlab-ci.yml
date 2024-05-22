@@ -140,7 +140,8 @@ deploy:
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
   script:
-   - ssh root@$VM_IPADDRESS
+   - ssh -i ~/.ssh/id_rsa root@$VM_IPADDRESS
+
    - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
 
 
