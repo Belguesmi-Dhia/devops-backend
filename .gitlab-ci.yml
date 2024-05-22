@@ -129,7 +129,7 @@ deploy:
   services: 
       - docker:dind
   image: docker
-  script:
+  before_script:
    - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )' 
    - eval $(ssh-agent -s)
    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
@@ -138,7 +138,10 @@ deploy:
    - ssh-keyscan $VM_IPADDRESS >> ~/.ssh/known_hosts
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
- 
+  script:
+   - ssh stage@$VM_IPADDRESS
+   - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+
 
   only:
    - master
