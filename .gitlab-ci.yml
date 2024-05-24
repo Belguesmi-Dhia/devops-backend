@@ -98,6 +98,7 @@ phpunit:
      - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      #- docker pull dhiabelguesmi/village1
      
+     
      -  docker image ls
      - docker-compose up -d
      - docker ps
