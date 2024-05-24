@@ -1,8 +1,9 @@
 stages:    
    
-  #- checkout        
+  #- checkout   
+   - test     
    - build
-   - test
+
    - trivy
    - scan
    - deploy
