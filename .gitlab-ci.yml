@@ -11,6 +11,7 @@ stages:
    
 
 
+
 cache:
   paths:
     - vendor/
@@ -34,8 +35,8 @@ variables:
   DB_HOST: village_db
   DB_CONNECTION: mysql
 
-  CI_REGISTRY_USER: "dhiabelguesmi"
-  CI_REGISTRY_PASSWORD: "Kara23dhia+" 
+  #CI_REGISTRY_USER: "dhiabelguesmi"
+  #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE:  village1
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
@@ -58,11 +59,6 @@ build:
     - docker-compose -f docker-compose.yml up -d village_db
 
    script:
-
-
-     - docker login -u dhiabelguesmi -p   Kara23dhia+
-     - docker build -t $DOCKER_CI_IMAGE .
-     -  docker push dhiabelguesmi/$DOCKER_CI_IMAGE
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
@@ -148,3 +144,4 @@ deploy:
 
   only:
    - master
+
