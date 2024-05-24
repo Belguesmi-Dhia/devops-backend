@@ -140,7 +140,7 @@ deploy:
    #- ssh -v root@148.113.13.10
 
 
-   -  ssh root@148.113.13.10:22 " cd WORK_DIR && echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin "
+   -  ssh root@148.113.13.10 " cd WORK_DIR && echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin "
 
   only:
    - master
