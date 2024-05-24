@@ -61,7 +61,7 @@ build:
    script:
 
 
-     - docker login -u CI_REGISTRY_USER -p   CI_REGISTRY_PASSWORD
+     - docker login -u dhiabelguesmi -p   Kara23dhia+
      - docker build -t $DOCKER_CI_IMAGE .
      -  docker push dhiabelguesmi/$DOCKER_CI_IMAGE
       #- unset DOCKER_HOST
