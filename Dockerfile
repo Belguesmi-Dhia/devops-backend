@@ -18,6 +18,7 @@ RUN apt-get update -y && apt-get install -y \
     libpng-dev
 
 
+
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
 
