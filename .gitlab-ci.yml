@@ -62,7 +62,7 @@ build:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
       - docker login -u dhiabelguesmi -p Kara23dhia+
-      - docker build village1 .
+      - docker build -t village1 .
       - docker push village1
      #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      #- docker build -t $DOCKER_CI_IMAGE .
