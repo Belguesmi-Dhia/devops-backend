@@ -1,5 +1,5 @@
 stages:    
-   #- sonarqube
+   
   #- checkout        
    - build
    
@@ -7,7 +7,7 @@ stages:
    - trivy
    - scan
    - deploy
-  
+   - sonarqube
    
 
 
@@ -18,13 +18,13 @@ cache:
     - node_modules/
 
 
-#sonarqube-job:
- # tags:
-  # - stage
-  #stage: sonarqube
-  #image: sonarsource/sonar-scanner-cli:latest
-  #script:
-   #- sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
+sonarqube-job:
+  tags:
+   - stage
+  stage: sonarqube
+  image: sonarsource/sonar-scanner-cli:latest
+  script:
+   - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
 
 variables:
 
@@ -37,7 +37,7 @@ variables:
 
   #CI_REGISTRY_USER: "dhiabelguesmi"
   #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
-  DOCKER_CI_IMAGE:  village2
+  DOCKER_CI_IMAGE:  village1
   #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
  # CI_REGISTRY: "https://hub.docker.com/"
 
@@ -63,20 +63,19 @@ build:
       #- unset HARBOR_HOST
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      #- docker build -t $DOCKER_CI_IMAGE .
-
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
 
 
-     #- docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+    # - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
     
      - docker image ls
-     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+    #  - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     
+     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+  
 
 
 
@@ -92,9 +91,9 @@ phpunit:
   before_script:
     - docker-compose -f docker-compose.yml up -d village_db
   script:
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     -  echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
      - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     - docker image ls
+     -   docker image ls
      - docker-compose up -d
      - docker ps
     # - cat .env
@@ -123,6 +122,7 @@ trivy_scan:
 
 
 
+
 deploy:
   tags:
     - stage
@@ -140,12 +140,7 @@ deploy:
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
 
- #script:
-   #- ssh -vvv root@148.113.13.10
 
-
-
-   #-  ssh root@148.113.13.10 " cd WORK_DIR && echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin "
 
   only:
    - master
