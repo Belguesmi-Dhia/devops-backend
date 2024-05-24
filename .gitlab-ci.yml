@@ -61,9 +61,7 @@ build:
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-     - docker login -u dhiabelguesmi -p Kara23dhia+
-     -  docker build -t $DOCKER_CI_IMAGE .
-     - docker push $DOCKER_CI_IMAGE:latest
+   
 
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      #- docker build -t $DOCKER_CI_IMAGE .
