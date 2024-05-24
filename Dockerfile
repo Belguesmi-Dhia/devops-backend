@@ -43,7 +43,7 @@ ADD . /var/www/html
 
 
 # Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+#COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # PHP Extension
 RUN docker-php-ext-install gettext intl pdo_mysql gd
