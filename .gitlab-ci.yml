@@ -137,7 +137,8 @@ deploy:
    - ls ~/.ssh/known_hosts
 
   script:
-   #- ssh -v root@148.113.13.10
+   - ssh -vvv root@148.113.13.10
+
 
 
    -  ssh root@148.113.13.10 " cd WORK_DIR && echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin "
