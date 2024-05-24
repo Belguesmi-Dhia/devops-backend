@@ -1,14 +1,13 @@
 stages:    
    
   #- checkout  
-   - deploy      
+      
    - build
    - test
    - trivy
    - scan
-   
    - sonarqube
-   
+   - deploy 
 
 
 
@@ -139,12 +138,12 @@ deploy:
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
 
-  script:
-   - ssh -vvv root@148.113.13.10
+  #script:
+   #- ssh -vvv root@148.113.13.10
 
 
 
-   -  ssh root@148.113.13.10 " cd WORK_DIR && echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin "
+   #-  ssh root@148.113.13.10 " cd WORK_DIR && echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin "
 
   only:
    - master
