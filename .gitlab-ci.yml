@@ -1,12 +1,12 @@
 stages:    
    
   #- checkout  
-      
+   - sonarqube  
    - build
    - test
    - trivy
    - scan
-   - sonarqube
+
    - deploy 
 
 
