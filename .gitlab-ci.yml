@@ -1,13 +1,13 @@
 stages:    
-   
-  #- checkout  
    - sonarqube  
+  #- checkout        
    - build
    - test
    - trivy
    - scan
-
-   - deploy 
+   - deploy
+   
+   
 
 
 
@@ -60,21 +60,15 @@ build:
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
-     #- docker build -t $DOCKER_CI_IMAGE .
-     - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-
-
-    # - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     
     
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
+     - docker build -t $DOCKER_CI_IMAGE .
+     - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      - docker image ls
-    #  - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
   
+
 
 
 phpunit:
@@ -97,7 +91,11 @@ phpunit:
     # - cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
+
+    
      - docker exec village php artisan migrate:fresh --seed 2>&1 | tee
+
+
      - docker exec village php artisan test
    
      - docker image ls 
@@ -116,6 +114,7 @@ trivy_scan:
 
 
 
+
 deploy:
   tags:
     - stage
@@ -123,21 +122,17 @@ deploy:
   services: 
       - docker:dind
   image: docker
-
   script:
    - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )' 
    - eval $(ssh-agent -s)
    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
    - mkdir -p ~/.ssh
-   - ls
-   
-   - chmod 600 ~/.ssh/authorized_keys
    - chmod 700 ~/.ssh
    - ssh-keyscan $VM_IPADDRESS >> ~/.ssh/known_hosts
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
-
-  #script:
+ 
+script:
    #- ssh -vvv root@148.113.13.10
 
 
