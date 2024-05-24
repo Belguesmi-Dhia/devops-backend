@@ -81,7 +81,7 @@ build:
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
   
 
-     -  docker-compose up -d
+     -  docker compose up -d
 
 
 
