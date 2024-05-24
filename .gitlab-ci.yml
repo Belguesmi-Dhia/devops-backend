@@ -10,6 +10,8 @@ stages:
    - sonarqube
    
 
+
+
 cache:
   paths:
     - vendor/
@@ -59,8 +61,6 @@ build:
    script:
       #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-   
-
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      #- docker build -t $DOCKER_CI_IMAGE .
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
@@ -144,4 +144,3 @@ deploy:
 
   only:
    - master
-
