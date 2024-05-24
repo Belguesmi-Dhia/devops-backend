@@ -132,7 +132,7 @@ deploy:
    - chmod 644 ~/.ssh/known_hosts
    - ls ~/.ssh/known_hosts
  
-script:
+  #script:
    #- ssh -vvv root@148.113.13.10
 
 
