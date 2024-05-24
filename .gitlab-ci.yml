@@ -1,7 +1,7 @@
 stages:    
    
   #- checkout  
-  - deploy      
+   - deploy      
    - build
    - test
    - trivy
