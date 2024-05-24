@@ -73,8 +73,9 @@ build:
     
      - docker image ls
     #  - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     
   
 
 
