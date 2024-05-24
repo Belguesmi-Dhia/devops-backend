@@ -10,7 +10,6 @@ stages:
    - sonarqube
    
 
-
 cache:
   paths:
     - vendor/
