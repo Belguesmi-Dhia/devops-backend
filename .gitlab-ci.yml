@@ -2,7 +2,6 @@ stages:
    
   #- checkout        
    - build
-   
    - test
    - trivy
    - scan
