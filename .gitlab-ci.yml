@@ -1,8 +1,8 @@
 stages:    
    
-  #- checkout   
+  #- checkout 
+   - build  
    - test     
-   - build
    
    - trivy
    - scan
