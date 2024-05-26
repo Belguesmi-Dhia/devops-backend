@@ -1,17 +1,19 @@
-FROM php:8.2-apache
+FROM php:8.1-apache
 
-
+# Set the working directory
 WORKDIR /var/www/html
-# Mod Rewrite
 
-# Add a step to update the keyring
+# Update the keyring and install necessary packages
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         gnupg2 \
         dirmngr \
-    && apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 648ACFD622F3D138 \
+    && apt-get install -y --no-install-recommends debian-archive-keyring \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-key adv --keyserver hkps://keyserver.ubuntu.com --recv-keys 648ACFD622F3D138 \
+    && apt-get update \
     && apt-get clean \
-    && rm -rf /var/lib/apt/lists/
+    && rm -rf /var/lib/apt/lists/*
 
 # Linux Library
 RUN apt-get update \
