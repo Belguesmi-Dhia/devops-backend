@@ -89,8 +89,8 @@ phpunit:
     - master
   tags:
     - stage 
- # before_script:
-  #  - docker-compose -f docker-compose.yml up -d village_db
+  before_script:
+    - docker-compose -f docker-compose.yml up -d village_db
   script:
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
      - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE
