@@ -5,6 +5,22 @@ WORKDIR /var/www/html
 # Mod Rewrite
 RUN a2enmod rewrite
 
+RUN apt-get update -y && apt-get install -y ntpdate && ntpdate -u pool.ntp.org
+
+# Update GPG keys
+RUN apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 648ACFD622F3D138
+RUN apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 04EE7237B7D453EC
+
+# Use `--allow-releaseinfo-change` to handle changes in release info
+RUN apt-get update --allow-releaseinfo-change
+
+# Ensure sources.list is correctly set up
+RUN echo "deb http://deb.debian.org/debian bookworm main" > /etc/apt/sources.list
+RUN echo "deb-src http://deb.debian.org/debian bookworm main" >> /etc/apt/sources.list
+RUN echo "deb http://deb.debian.org/debian-security bookworm-security main" >> /etc/apt/sources.list
+RUN echo "deb-src http://deb.debian.org/debian-security bookworm-security main" >> /etc/apt/sources.list
+
+
 # Linux Library
 RUN apt-get update -y && apt-get install -y \
     libicu-dev \
