@@ -5,6 +5,9 @@ WORKDIR /var/www/html
 # Mod Rewrite
 RUN a2enmod rewrite
 
+RUN sed -i 's|http://deb.debian.org/debian|http://ftp.us.debian.org/debian|g' /etc/apt/sources.list
+
+
 # Linux Library
 RUN apt-get update -y && apt-get install -y \
     libicu-dev \
@@ -43,7 +46,7 @@ ADD . /var/www/html
 
 
 # Composer
-#COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # PHP Extension
 RUN docker-php-ext-install gettext intl pdo_mysql gd
