@@ -3,9 +3,7 @@ FROM php:8.2-apache
 
 WORKDIR /var/www/html
 # Mod Rewrite
-RUN a2enmod rewrite
 
-RUN sed -i 's|http://deb.debian.org/debian|http://ftp.us.debian.org/debian|g' /etc/apt/sources.list
 
 
 # Linux Library
