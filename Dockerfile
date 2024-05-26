@@ -4,7 +4,14 @@ FROM php:8.2-apache
 WORKDIR /var/www/html
 # Mod Rewrite
 
-
+# Add a step to update the keyring
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        gnupg2 \
+        dirmngr \
+    && apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 648ACFD622F3D138 \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/
 
 # Linux Library
 RUN apt-get update \
