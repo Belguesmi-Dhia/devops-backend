@@ -1,16 +1,14 @@
 stages:    
    
-  #- checkout 
-   - build  
-   - test     
-   
+  #- checkout   
+       
+   - build
+   - test
    - trivy
    - scan
    - deploy
    - sonarqube
    
-
-
 
 cache:
   paths:
@@ -46,6 +44,7 @@ variables:
   DOCKER_TLS_CERTDIR: ""
  
 
+
 build:
    stage: build
    services: 
@@ -55,29 +54,26 @@ build:
       - master
    tags:
       - stage  
-   #before_script:
-    #- docker-compose -f docker-compose.yml up -d village_db
+   before_script:
+    - docker-compose -f docker-compose.yml up -d village_db
+    
 
    script:
-      #- unset DOCKER_HOST
+     #- unset DOCKER_HOST
       #- unset HARBOR_HOST
       #- docker login -u dhiabelguesmi -p Kara23dhia+
       #- docker build -t village1 .
       #- docker tag village1 dhiabelguesmi/village1
-      #- docker push dhiabelguesmi/village
-
+      #- docker push dhiabelguesmi/village1
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      #- docker build -t $DOCKER_CI_IMAGE .
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-
-
-    # - docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+    #- docker tag $DOCKER_CI_IMAGE stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
     
      - docker image ls
-    #  - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
   
@@ -93,12 +89,15 @@ phpunit:
     - master
   tags:
     - stage 
-  before_script:
-    - docker-compose -f docker-compose.yml up -d village_db
+ # before_script:
+  #  - docker-compose -f docker-compose.yml up -d village_db
   script:
-     -  echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
      - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-     -   docker image ls
+     #- docker pull dhiabelguesmi/village1
+     
+     
+     -  docker image ls
      - docker-compose up -d
      - docker ps
     # - cat .env
@@ -149,4 +148,3 @@ deploy:
 
   only:
    - master
-
