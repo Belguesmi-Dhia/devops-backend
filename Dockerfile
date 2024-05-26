@@ -10,10 +10,13 @@ RUN apt-get update \
         dirmngr \
     && apt-get install -y --no-install-recommends debian-archive-keyring \
     && rm -rf /var/lib/apt/lists/* \
-    && apt-key adv --keyserver hkps://keyserver.ubuntu.com --recv-keys 648ACFD622F3D138 \
-    && apt-get update \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get update
+
+# Add the specific GPG key
+RUN apt-key adv --keyserver hkps://keyserver.ubuntu.com --recv-keys 648ACFD622F3D138
+
+
+
 
 # Linux Library
 RUN apt-get update \
