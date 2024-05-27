@@ -103,7 +103,7 @@ phpunit:
     # - cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
-     - docker exec bobexpress-api php artisan migrate:fresh --seed
+     - docker exec village php artisan migrate:fresh --seed
      - docker exec village php artisan migrate:fresh --seed 2>&1 | tee
      - docker exec village php artisan test
      
