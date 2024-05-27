@@ -1,10 +1,10 @@
 stages:    
    
-  #- checkout   
+  #- checkout 
+   
+   - trivy  
    - test 
    - build
-
-   - trivy
    - scan
    - deploy
    - sonarqube
@@ -118,6 +118,8 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
+    - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+    - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
     - trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
 
 
