@@ -1,9 +1,8 @@
 stages:    
    
   #- checkout 
-   
+  - test 
    - trivy  
-   - test 
    - build
    - scan
    - deploy
@@ -99,7 +98,9 @@ phpunit:
      
      
      -  docker image ls
-     - docker-compose up -d
+     - docker-compose down
+     - docker-compose up --build
+
      - docker ps
     # - cat .env
      - docker exec village  getent hosts village_db
