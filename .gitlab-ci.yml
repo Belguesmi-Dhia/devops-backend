@@ -146,6 +146,5 @@ deploy:
    - ls ~/.ssh/known_hosts
 
 
-
   only:
    - master
