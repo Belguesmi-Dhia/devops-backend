@@ -5,7 +5,6 @@ stages:
    - test 
    - trivy  
   
-   - scan
    - deploy
    - sonarqube
    
