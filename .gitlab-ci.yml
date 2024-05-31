@@ -103,7 +103,7 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
+ 
     - trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
 
 
