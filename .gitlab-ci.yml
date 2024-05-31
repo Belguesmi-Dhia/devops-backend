@@ -53,7 +53,7 @@ build:
 
    script:
         
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER ADDRESS_HARBOR_DHIA --password-stdin 
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      
      - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
