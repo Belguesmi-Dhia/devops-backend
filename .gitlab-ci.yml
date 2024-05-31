@@ -4,9 +4,9 @@ stages:
    - build
    - test 
    - trivy  
-  
+  - sonarqube
    - deploy
-   - sonarqube
+ 
    
    
 
