@@ -1,21 +1,46 @@
 version: '3.1'
 services:
-  village:
+  village_front: 
+    image: testfront:latest
+    restart: always
+    container_name: front-village
+    ports:
+      - "8889:80"
+    networks:
+      - private
+    depends_on:
+      - village_back
+
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    ports:
+      - "8081:80"  
+    networks:
+      - private
+   # depends_on:
+    #  - village_back
+     # - village_front
+
+  village_back:
     image: village-dhia
     container_name: village
     restart: always
     build: .
     volumes:
       - vol4:/var/www/html
-     # - vol3:/var/www/html
+      # - vol3:/var/www/html
     ports:
-      - 9005:8000
+      - "9005:8000"
     depends_on:
       - village_db
     environment:
       - APP_URL=http://0.0.0.0:8000
     command: >
-      bash -c " composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0"
+      bash -c "composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0"
+    networks:
+      - private
 
   village_db:
     image: mysql:8.3.0
@@ -28,7 +53,9 @@ services:
       MYSQL_DATABASE: village_db
       MYSQL_PASSWORD: example
     ports:
-      - 3306:3306
+      - "3306:3306"
+    networks:
+      - private  
 
   phpmyadmin:
     image: phpmyadmin:latest
@@ -36,14 +63,16 @@ services:
     links:
       - village_db
     ports:
-      - 9002:80
+      - "9002:80"
     environment:
       - PMA_ARBITRARY=1
       - PMA_HOST=village_db
+    networks:
+      - private
 
-#volumes:
- # vol3:/var/www/html
+networks:
+  private:
+    driver: bridge
+
 volumes:
- vol4:
-
-
+  vol4:
