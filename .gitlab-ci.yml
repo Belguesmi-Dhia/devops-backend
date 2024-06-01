@@ -99,6 +99,8 @@ phpunit:
 
      - docker ps
      #- cat .env
+     - docker system df
+
      - docker exec village  getent hosts village_db
      - docker logs village
      - docker logs village-comptable-backend-village_db-1
