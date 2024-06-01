@@ -39,8 +39,8 @@ services:
       - APP_URL=http://0.0.0.0:8000
     command: >
       bash -c "composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0"
-    networks:
-      - private
+    #networks:
+     # - private
 
   village_db:
     image: mysql:8.3.0
@@ -54,8 +54,8 @@ services:
       MYSQL_PASSWORD: example
     ports:
       - "3306:3306"
-    networks:
-      - private  
+    #networks:
+     # - private  
 
   phpmyadmin:
     image: phpmyadmin:latest
@@ -67,12 +67,12 @@ services:
     environment:
       - PMA_ARBITRARY=1
       - PMA_HOST=village_db
-    networks:
-      - private
+    #networks:
+     # - private
 
-networks:
-  private:
-    driver: bridge
+#networks:
+ # private:
+  #  driver: bridge
 
 volumes:
   vol4:
