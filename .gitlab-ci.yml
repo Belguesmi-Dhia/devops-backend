@@ -92,13 +92,13 @@ phpunit:
      - docker image ls
      #- docker-compose down
      #- docker-compose up --build
-     - docker system prune -a
-     - docker volume prune
+     #- docker system prune -a
+     #- docker volume prune
 
      - docker-compose up -d
 
      - docker ps
-     - cat .env
+     #- cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
      - docker logs village-comptable-backend-village_db-1
