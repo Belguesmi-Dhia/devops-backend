@@ -1,26 +1,25 @@
 version: '3.1'
 services:
-  village_front: 
-    image: testfront:latest
-    restart: always
-    container_name: front-village
-    ports:
-      - "8889:80"
-    networks:
-      - private
-    depends_on:
-      - village_back
+#  village_front: 
+ #   image: testfront:latest
+  #  restart: always
+   # container_name: front-village
+    #ports:
+     # - "8889:80"
+    #networks:
+     # - private
+    #depends_on:
+     # - village_back
 
-  nginx:
-    image: nginx:alpine
-    volumes:
-      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
-    ports:
-      - "8081:80"  
-    networks:
-      - private
+  #nginx:
+    #image: nginx:alpine
+    #volumes:
+     # - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    #ports:
+     # - "8081:80"  
+    #networks:
+      #- private
    # depends_on:
-    #  - village_back
      # - village_front
 
   village_back:
