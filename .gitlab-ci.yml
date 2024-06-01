@@ -92,6 +92,9 @@ phpunit:
      - docker image ls
      #- docker-compose down
      #- docker-compose up --build
+     - docker system prune -a
+     - docker volume prune
+
      - docker-compose up -d
 
      - docker ps
