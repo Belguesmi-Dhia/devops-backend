@@ -63,7 +63,7 @@ build:
      - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
      - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-      - docker image ls
+     - docker image ls
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
 
