@@ -84,11 +84,11 @@ phpunit:
   before_script:
    - docker-compose -f docker-compose.yml up -d village_db
    
-   #- docker login -u dhiabelguesmi -p Kara23dhia+
+   - docker login -u dhiabelguesmi -p Kara23dhia+
   script:
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
-     - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     #- docker pull dhiabelguesmi/village1
+     #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     #- docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker pull dhiabelguesmi/village1
      - docker image ls
      - docker-compose down
      #- docker-compose up --build
