@@ -2,8 +2,9 @@ stages:
    
   #- checkout 
    - build
+   - trivy 
    - test 
-   - trivy  
+  
    - sonarqube
    - deploy
  
@@ -54,11 +55,11 @@ build:
    script:
      #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-      - docker login -u dhiabelguesmi -p Kara23dhia+
-      - docker build -t village1 .
-      - docker tag village1 dhiabelguesmi/village1
-      - docker push dhiabelguesmi/village1    
-     #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
+     # - docker login -u dhiabelguesmi -p Kara23dhia+
+      #- docker build -t village1 .
+      #- docker tag village1 dhiabelguesmi/village1
+      #- docker push dhiabelguesmi/village1    
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      
      #- docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
@@ -84,11 +85,11 @@ phpunit:
   before_script:
    - docker-compose -f docker-compose.yml up -d village_db
    
-   - docker login -u dhiabelguesmi -p Kara23dhia+
+  # - docker login -u dhiabelguesmi -p Kara23dhia+
   script:
-     #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
-     #- docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     - docker pull dhiabelguesmi/village1
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     #- docker pull dhiabelguesmi/village1
      - docker image ls
      - docker-compose down
      #- docker-compose up --build
