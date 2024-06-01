@@ -49,7 +49,6 @@ build:
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
   
-    
 
    script:
      #- unset DOCKER_HOST
@@ -64,7 +63,7 @@ build:
      #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
      #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     #- docker image ls
+      - docker image ls
      #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
 
@@ -86,7 +85,7 @@ phpunit:
   script:
      #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
      #- docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     #- docker pull dhiabelguesmi/village1
+     - docker pull dhiabelguesmi/village1
      - docker image ls
      #- docker-compose down
      #- docker-compose up --build
