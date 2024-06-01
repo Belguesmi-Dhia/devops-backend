@@ -49,6 +49,7 @@ build:
       - stage  
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
+  
     
 
    script:
