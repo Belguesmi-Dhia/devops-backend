@@ -2,9 +2,9 @@ stages:
    
   #- checkout 
    - build
-   - trivy 
+
    - test 
-  
+   - trivy 
    - sonarqube
    - deploy
  
