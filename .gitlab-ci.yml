@@ -67,13 +67,13 @@ build:
       #- docker push dhiabelguesmi/village1    
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      
-     - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-     - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     #- docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
+     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      - docker image ls
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
 
  
 
@@ -92,8 +92,8 @@ phpunit:
    - docker-compose -f docker-compose.yml up -d village_db
   script:
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
-     #- docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     - docker pull dhiabelguesmi/village1
+     - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     #- docker pull dhiabelguesmi/village1
      
      
      -  docker image ls
@@ -102,7 +102,7 @@ phpunit:
      - docker-compose up -d
 
      - docker ps
-    # - cat .env
+     - cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
      - docker logs village-comptable-backend-village_db-1
@@ -122,8 +122,8 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    #- trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
-    - trivy  image --severity CRITICAL dhiabelguesmi/$DOCKER_CI_IMAGE
+    - trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+    #- trivy  image --severity CRITICAL dhiabelguesmi/$DOCKER_CI_IMAGE
 
 
 
