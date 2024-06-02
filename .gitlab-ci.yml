@@ -2,13 +2,14 @@ stages:
    
   #- checkout 
    - build
-
    - test 
-   - trivy 
-   - sonarqube
+   - trivy  
+  
+   - scan
    - deploy
- 
-
+   - sonarqube
+   
+   
 
 cache:
   paths:
@@ -22,19 +23,25 @@ sonarqube-job:
   stage: sonarqube
   image: sonarsource/sonar-scanner-cli:latest
   script:
-   - sonar-scanner \
-     -Dsonar.projectKey=village-comptable \
-     -Dsonar.sources=. \
-     -Dsonar.host.url=$VM_IPADDRESS:9000 \
-     -Dsonar.login=$SONAR_LOGIN
+   - sonar-scanner -Dsonar.projectKey=village -Dsonar.sources=. -Dsonar.host.url=http://148.113.13.10:9000 -Dsonar.login=0ff1d55e7e67763043eec8f4e17b4a7651d69b96
 
 variables:
 
- 
+  MYSQL_ROOT_PASSWORD: example
+  MYSQL_USER: root
+  MYSQL_PASSWORD: example
+  MYSQL_DATABASE: village_db
+  DB_HOST: village_db
+  DB_CONNECTION: mysql
+
+  #CI_REGISTRY_USER: "dhiabelguesmi"
+  #CI_REGISTRY_PASSWORD: "Kara23dhia+" 
   DOCKER_CI_IMAGE: village1
- 
+  #TEST_IMAGE: $CI_REGISTRY_USER/$CI_COMMIT_REF_SLUG
+ # CI_REGISTRY: "https://hub.docker.com/"
 
   DOCKER_HOST: tcp://docker:2375
+   # HARBOR_HOST: https://http:148.113.13.10:8080/v2/
   DOCKER_TLS_CERTDIR: ""
  
 
@@ -49,24 +56,24 @@ build:
       - stage  
    before_script:
     - docker-compose -f docker-compose.yml up -d village_db
-  
+    
 
    script:
      #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-      - docker login -u dhiabelguesmi -p Kara23dhia+
-      - docker build -t village1 .
-      - docker tag village1 dhiabelguesmi/village1
-      - docker push dhiabelguesmi/village1    
-     #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
+    #  - docker login -u dhiabelguesmi -p Kara23dhia+
+     # - docker build -t village1 .
+      #- docker tag village1 dhiabelguesmi/village1
+      #- docker push dhiabelguesmi/village1    
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      
-    # - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-      - docker image ls
-     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
+     - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - docker image ls
+     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
 
  
 
@@ -83,29 +90,26 @@ phpunit:
     - stage 
   before_script:
    - docker-compose -f docker-compose.yml up -d village_db
-   
-  # - docker login -u dhiabelguesmi -p Kara23dhia+
   script:
-    # - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
      #- docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      - docker pull dhiabelguesmi/village1
-     - docker image ls
-     #- docker-compose down
+     
+     
+     -  docker image ls
+    # - docker-compose down
      #- docker-compose up --build
-     #- docker system prune -a
-     #- docker volume prune
-
      - docker-compose up -d
 
      - docker ps
-     - cat .env
-     - docker system df
-
+    # - cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
      - docker logs village-comptable-backend-village_db-1
+
      - docker exec village php artisan migrate:fresh --seed 2>&1 | tee
      - docker exec village php artisan test
+     
      - docker image ls 
 
 trivy_scan:
@@ -118,8 +122,9 @@ trivy_scan:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
+    #- trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
     - trivy  image --severity CRITICAL dhiabelguesmi/$DOCKER_CI_IMAGE
-   # - trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+
 
 
 
@@ -144,5 +149,4 @@ deploy:
 
   only:
    - master
-
 
