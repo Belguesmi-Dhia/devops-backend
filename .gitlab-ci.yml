@@ -127,7 +127,6 @@ trivy_scan:
 
 
 
-
 deploy:
   tags:
     - stage
