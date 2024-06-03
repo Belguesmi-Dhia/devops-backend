@@ -5,9 +5,16 @@ stages:
    - sonarqube
    - build
    - trivy  
+   - check_pull
    - deploy
  
-   
+variables:
+
+  DOCKER_CI_IMAGE: village1
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+ 
+
    
 
 cache:
@@ -16,47 +23,6 @@ cache:
     - node_modules/
 
 
-sonarqube-job:
-  tags:
-   - stage
-  stage: sonarqube
-  image: sonarsource/sonar-scanner-cli:latest
-  script:
-   - echo $VM_IPADDRESS
-   - echo $SONAR_LOGIN
-
-   - sonar-scanner -Dsonar.projectKey=village-comptable -Dsonar.sources=. -Dsonar.host.url=http://$VM_IPADDRESS:9000 -Dsonar.login=$SONAR_LOGIN
-
-variables:
-
-  DOCKER_CI_IMAGE: village1
-  DOCKER_HOST: tcp://docker:2375
-  DOCKER_TLS_CERTDIR: ""
- 
-
-build:
-   stage: build
-   services: 
-     - docker:dind
-   image: docker
-   only:
-      - master
-   tags:
-      - stage  
-   before_script:
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
-
-   script:
-     
-     #- docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
-     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - docker image ls
-     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-
- 
 phpunit:
   stage: test
   services: 
@@ -81,6 +47,40 @@ phpunit:
      - docker exec village php artisan migrate:fresh --seed 
      - docker exec village php artisan test
 
+sonarqube-job:
+  tags:
+   - stage
+  stage: sonarqube
+  image: sonarsource/sonar-scanner-cli:latest
+  script:
+   - sonar-scanner -Dsonar.projectKey=village-comptable -Dsonar.sources=. -Dsonar.host.url=http://$VM_IPADDRESS:9000 -Dsonar.login=$SONAR_LOGIN
+
+
+build:
+   stage: build
+   services: 
+     - docker:dind
+   image: docker
+   only:
+      - master
+   tags:
+      - stage  
+   before_script:
+     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
+
+   script:
+     
+     #- docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
+     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     - docker image ls
+     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
+     #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+
+ 
+
+
 trivy_scan:
   only:
    - master
@@ -92,6 +92,26 @@ trivy_scan:
     entrypoint: [""]
   script:
     - trivy  image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE
+
+check_pull:
+  stage: check_pull
+  services: 
+    - docker:dind
+  image: docker
+  only:
+    - master
+  tags:
+    - stage
+  before_script:
+   - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+  script:
+    - >
+      if trivy image --severity CRITICAL stage.webify.pro/dhia/$DOCKER_CI_IMAGE; then
+        echo "No critical vulnerabilities found, safe to pull the image."
+      else
+        echo "Critical vulnerabilities found, stopping the pipeline."
+        exit 1
+      fi
 
 
 deploy:
