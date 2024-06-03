@@ -108,7 +108,8 @@ phpunit:
      - docker logs village-comptable-backend-village_db-1
      #- df -h
      - docker volume ls
-   
+     - docker volume inspect village-comptable-backend_vol4
+
 
   
 
