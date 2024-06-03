@@ -107,7 +107,7 @@ phpunit:
      - docker logs village-comptable-backend-village_db-1
      - df -h
 
-     - docker exec village php artisan migrate:fresh --seed 2>&1 | tee
+     - docker exec village php artisan migrate:fresh --seed 
      - docker exec village php artisan test
      
      - docker image ls 
