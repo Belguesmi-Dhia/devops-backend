@@ -24,6 +24,9 @@ sonarqube-job:
   stage: sonarqube
   image: sonarsource/sonar-scanner-cli:latest
   script:
+   - echo $VM_IPADDRESS
+   - echo $SONAR_LOGIN
+
    - sonar-scanner -Dsonar.projectKey=village-comptable -Dsonar.sources=. -Dsonar.host.url=http://$VM_IPADDRESS:9000 -Dsonar.login=$SONAR_LOGIN
 
 variables:
