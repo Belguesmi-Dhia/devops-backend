@@ -109,10 +109,7 @@ phpunit:
      #- df -h
      - docker volume ls
      - docker volume inspect village-comptable-backend_vol4
-
-
-  
-
+     - docker restart village-comptable-backend-village_db-1
      - docker exec village php artisan migrate:fresh --seed 
      - docker exec village php artisan test
      
