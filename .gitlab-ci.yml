@@ -90,10 +90,10 @@ phpunit:
   before_script:
    - docker-compose -f docker-compose.yml up -d village_db
   script:
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
-     - docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
-     #- docker pull dhiabelguesmi/village1
-     - docker system prune -a --volumes
+    # - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin
+     #- docker pull stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
+     - docker pull dhiabelguesmi/village1
+    
 
      
      -  docker image ls
@@ -102,11 +102,11 @@ phpunit:
      - docker-compose up -d
 
      - docker ps
-     - cat .env
+    # - cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
      - docker logs village-comptable-backend-village_db-1
-     - df -h
+     #- df -h
      - docker volume ls
    
   
