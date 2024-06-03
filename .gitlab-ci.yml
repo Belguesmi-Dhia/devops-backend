@@ -60,17 +60,17 @@ build:
    script:
      #- unset DOCKER_HOST
       #- unset HARBOR_HOST
-    #  - docker login -u dhiabelguesmi -p Kara23dhia+
-     # - docker build -t village1 .
-      #- docker tag village1 dhiabelguesmi/village1
-      #- docker push dhiabelguesmi/village1    
-     - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
+      - docker login -u dhiabelguesmi -p Kara23dhia+
+      - docker build -t village1 .
+      - docker tag village1 dhiabelguesmi/village1
+      - docker push dhiabelguesmi/village1    
+     #- echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
      
      #- docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
      #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
      #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
-     - docker image ls
+      - docker image ls
      #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      #- docker push stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
 
@@ -97,19 +97,19 @@ phpunit:
 
      
      -  docker image ls
-    # - docker-compose down
+     - docker-compose down
      #- docker-compose up --build
      - docker-compose up -d
 
      - docker ps
-    # - cat .env
+     - cat .env
      - docker exec village  getent hosts village_db
      - docker logs village
      - docker logs village-comptable-backend-village_db-1
      #- df -h
      - docker volume ls
-     - docker volume inspect village-comptable-backend_vol4
-     - docker restart village-comptable-backend-village_db-1
+     #- docker volume inspect village-comptable-backend_vol4
+     #- docker restart village-comptable-backend-village_db-1
      - docker exec village php artisan migrate:fresh --seed 
      - docker exec village php artisan test
      
