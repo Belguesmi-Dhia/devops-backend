@@ -107,7 +107,7 @@ phpunit:
      - docker logs village-comptable-backend-village_db-1
      - df -h
      - docker volume ls
-     - docker ps -a -q | xargs docker rm
+   
      - docker images -q | xargs docker rmi -f
 
 
