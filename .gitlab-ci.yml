@@ -109,9 +109,6 @@ phpunit:
      - docker volume ls
    
   
-     - sudo apt-get clean
-     - sudo apt-get autoremove
-
 
      - docker exec village php artisan migrate:fresh --seed 
      - docker exec village php artisan test
