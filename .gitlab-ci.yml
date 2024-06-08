@@ -14,14 +14,10 @@ variables:
   DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
  
-
-   
-
 cache:
   paths:
     - vendor/
     - node_modules/
-
 
 phpunit:
   stage: test
@@ -69,7 +65,6 @@ build:
      - echo "$REGISTRY_PASS" | docker login -u $REGISTRY_USER stage.webify.pro --password-stdin 
 
    script:
-     
      #- docker build . -t $DOCKER_CI_IMAGE:$CI_COMMIT_SHORT_SHA
      #- IMAGE_ID=$(docker images | grep $DOCKER_CI_IMAGE | awk '{print $3}')
      #- docker tag $IMAGE_ID  stage.webify.pro/dhia/$DOCKER_CI_IMAGE:latest
