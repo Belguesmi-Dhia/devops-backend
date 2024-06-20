@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: village-comptable
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+     app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - image: front-village:latest
+          name: front-village
+          ports:
+            - containerPort: 80
+              protocol: TCP
+      restartPolicy: Always

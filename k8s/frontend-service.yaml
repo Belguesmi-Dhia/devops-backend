@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: village-comptable
+spec:
+  ports:
+    - name: "8887"
+      port: 8887
+      targetPort: 80
+
