@@ -78,6 +78,7 @@ build:
 
  
 
+
 trivy_scan:
   only:
    - master
