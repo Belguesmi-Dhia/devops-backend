@@ -3,7 +3,6 @@ stages:
   #- checkout
    - build 
    - test
-  
    - sonarqube
    
    - trivy  
