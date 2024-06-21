@@ -24,7 +24,7 @@ services:
 
 
   village:
-    image: village-dhia
+    image: village1
     container_name: village
     restart: always
     build: .
