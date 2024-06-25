@@ -52,6 +52,7 @@ sonarqube-job:
    - sonar-scanner -Dsonar.projectKey=village-comptable -Dsonar.sources=. -Dsonar.host.url=http://$VM_IPADDRESS:9000 -Dsonar.login=$SONAR_LOGIN
 
 
+
 build:
    stage: build
    services: 
