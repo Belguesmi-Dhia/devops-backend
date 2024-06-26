@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: front-pvc
+  namespace: village-comptable
+spec:
+  accessModes:
+    - ReadWriteOnce  # Mode d'accès au volume
+  resources:
+    requests:
+      storage: 1Gi  # Taille du volume demandé

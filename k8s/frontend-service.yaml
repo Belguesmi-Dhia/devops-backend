@@ -1,11 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: frontend
+  name: front-service
   namespace: village-comptable
 spec:
+  type: NodePort
+  selector:
+    app: frontend
   ports:
-    - name: "8887"
-      port: 8887
+    - protocol: TCP
+      port: 80
       targetPort: 80
-
+      nodePort: 32255

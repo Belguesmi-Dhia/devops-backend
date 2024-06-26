@@ -17,7 +17,7 @@ spec:
         - name: regcred
       containers:
         - name: village-api
-          image: dhiabelguesmi/village1
+          image: dhiabelguesmi/village10
           env:
             - name: APP_URL
               value: "http://0.0.0.0:8000"

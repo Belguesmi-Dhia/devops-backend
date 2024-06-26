@@ -1,22 +1,38 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend
+  name: front-deployment
   namespace: village-comptable
 spec:
   replicas: 1
   selector:
     matchLabels:
-     app: frontend
+      app: frontend
   template:
     metadata:
       labels:
         app: frontend
     spec:
       containers:
-        - image: front-village:latest
-          name: front-village
+        - name: frontend
+          image: dhiabelguesmi/front-local:latest
+          env:
+            - name: API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: front-config
+                  key: API_URL
+            - name: SITE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: front-config
+                  key: SITE_URL
           ports:
             - containerPort: 80
-              protocol: TCP
-      restartPolicy: Always
+          volumeMounts:
+            - name: front-volume
+              mountPath: /app/static
+      volumes:
+        - name: front-volume
+          persistentVolumeClaim:
+            claimName: front-pvc

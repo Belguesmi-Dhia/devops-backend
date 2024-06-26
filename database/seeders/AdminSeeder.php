@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Hash; // Add this line to import the Hash class
 
 class AdminSeeder extends Seeder
 {
@@ -19,7 +20,7 @@ class AdminSeeder extends Seeder
         $admin->lastname = "admin";
         $admin->status = "ACTIVE";
         $admin->email = "admin@gmail.com";
-        $admin->password = "password";
+        $admin->password = Hash::make("password");
         $admin->username = "admin";
         $admin->save();
         $admin->assignRole('admin');
