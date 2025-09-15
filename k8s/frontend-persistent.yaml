@@ -5,7 +5,7 @@ metadata:
   namespace: village-comptable
 spec:
   accessModes:
-    - ReadWriteOnce  # Mode d'accès au volume
+    - ReadWriteOnce 
   resources:
     requests:
-      storage: 1Gi  # Taille du volume demandé
+      storage: 1Gi  

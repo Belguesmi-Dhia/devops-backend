@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{.Values.front}}
+  namespace: {{.Values.namespace}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{.Values.frontapp}}
+  template:
+    metadata:
+      labels:
+        app: {{.Values.frontapp}}
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: frontend
+          image: stage.webify.pro/dhia/village-front:latest
+          env:
+            - name: API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: front-config
+                  key: API_URL
+            - name: SITE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: front-config
+                  key: SITE_URL
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: front-volume
+              mountPath: /app/static
+      volumes:
+        - name: front-volume
+          persistentVolumeClaim:
+            claimName: front-pvc

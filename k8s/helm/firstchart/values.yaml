@@ -1,0 +1,13 @@
+front: front-deployment
+frontservice: front-service
+frontapp: frontend
+namespace: village-comptable
+
+
+volumefront:
+  name: front-pvc
+
+configmap:
+  name: front-config
+  data:
+    API_URL: "https://api.vcomptable.webify.pro/api"

@@ -13,9 +13,11 @@ spec:
       labels:
         app: frontend
     spec:
+      imagePullSecrets:
+        - name: regcred
       containers:
         - name: frontend
-          image: dhiabelguesmi/front-local:latest
+          image: stage.webify.pro/dhia/village-front:latest
           env:
             - name: API_URL
               valueFrom:

@@ -1,0 +1,22 @@
+.terraform/
+*.exe
+*.zip
+*.tar.gz
+# Terraform
+
+*.tfstate
+*.tfstate.backup
+*.pem
+
+
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Sensitive files
+
+# Ignore provider binaries
+*.exe
+
