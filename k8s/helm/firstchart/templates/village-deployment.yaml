@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: village-api
+  namespace:  {{.Values.namespace}}
+spec:
+  selector:
+    matchLabels:
+      app: village-api
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: village-api
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: village-api
+          image: dhiabelguesmi/village:v1  
+          env:
+            - name: APP_URL
+              value: "http://0.0.0.0:8000"
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: village-api-secret
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: village-api-secret
+                  key: DB_PASSWORD
+            - name: APP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: village-api-secret
+                  key: APP_KEY
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: app-volume
+              mountPath: /appvolume
+          command: [ "sh", "-c", "composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0" ]
+      volumes:
+        - name: app-volume
+          persistentVolumeClaim:
+            claimName: village-api-pvc

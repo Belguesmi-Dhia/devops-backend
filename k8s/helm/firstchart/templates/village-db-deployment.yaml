@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: village-db
+  namespace:  {{.Values.namespace}}
+spec:
+  selector:
+    matchLabels:
+      app: village-db
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: village-db
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:latest
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "example"
+            - name: MYSQL_DATABASE
+              value: "village_db"
+            - name: MYSQL_PASSWORD
+              value: "example"
+          ports:
+            - containerPort: 3306
+          volumeMounts:
+            - name: mysql-init
+              mountPath: /docker-entrypoint-initdb.d
+            - name: mysql-persistent-storage
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mysql-init
+          configMap:
+            name: mysql-initdb-config
+        - name: mysql-persistent-storage
+          persistentVolumeClaim:
+            claimName: mysql-pvc

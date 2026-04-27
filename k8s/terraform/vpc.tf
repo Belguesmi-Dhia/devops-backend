@@ -1,22 +1,26 @@
 module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "3.14.3"
+  source = "terraform-aws-modules/vpc/aws"
+  version = "5.1.2"
 
-  name = "main"
-  cidr = "10.0.0.0/16"
+  name = "Dhia-vpcC"
 
-  azs             = ["us-east-1a", "us-east-1b"]
-  private_subnets = ["10.0.0.0/19", "10.0.32.0/19"]
-  public_subnets  = ["10.0.64.0/19", "10.0.96.0/19"]
+  cidr = "10.40.0.0/16"
+  azs = slice(data.aws_availability_zones.available.names, 0, 3)
 
-  enable_nat_gateway     = true
-  single_nat_gateway     = true
-  one_nat_gateway_per_az = false
+  private_subnets = ["10.40.1.0/24", "10.40.2.0/24", "10.40.3.0/24"]
+  public_subnets = ["10.40.4.0/24", "10.40.5.0/24", "10.40.6.0/24"]
 
+  enable_nat_gateway = true
+  single_nat_gateway = true
   enable_dns_hostnames = true
-  enable_dns_support   = true
 
-  tags = {
-    Environment = "staging"
+  public_subnet_tags = {
+    "kubernetes.io/cluster/${local.cluster_name}" = "shared"
+    "kubernetes.io/role/elb" = 1
+  }
+
+  private_subnet_tags = {
+    "kubernetes.io/cluster/${local.cluster_name}" = "shared"
+    "kubernetes.io/role/internal-elb" = 1
   }
 }

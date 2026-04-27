@@ -17,7 +17,7 @@ spec:
         - name: regcred
       containers:
         - name: village-api
-          image: stage.webify.pro/dhia/village-kubernetes:latest
+          image: dhiabelguesmi/village-backend:v1 ##stage.webify.pro/dhia/village-kubernetes:latest
           env:
             - name: APP_URL
               value: "http://0.0.0.0:8000"

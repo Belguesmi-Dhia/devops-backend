@@ -17,7 +17,7 @@ spec:
         - name: regcred
       containers:
         - name: frontend
-          image: stage.webify.pro/dhia/village-front:latest
+          image: dhiabelguesmi/village-front  
           env:
             - name: API_URL
               valueFrom:

@@ -1,8 +1,8 @@
-version: '3.1'
+version: '3.8'
 services:
   frontend:
     
-    image: front-local:latest
+    image: dhiabelguesmi/village-front:latest
     restart: always
     container_name: front-village
     ports:
@@ -24,7 +24,7 @@ services:
 
 
   village:
-    image: village-local
+    image: village-backend
     container_name: village
     restart: always
     build: .
